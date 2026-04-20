@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "job_title": "Frontend Developer",
+    "seniority_level": "Mid-level",
+    "document_type": "Assignment",
+    "question_type": "behavioral",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2025-11-27T12:39:10.371383"
+  },
+  "questions": [
+    {
+      "question": "Can you describe a situation where you had to quickly learn a new frontend technology to deliver a project on time, and how did you approach the learning process?",
+      "answer": "In my recent internship at Ethnus, I was tasked with building the Ticket Inquiry System using React.js, a framework I had only used in small side projects. The deadline was tight, so I first identified the core concepts needed for the UI, such as component lifecycle and state management. I allocated focused time each day to follow official documentation, watch tutorial videos, and build mini\u2011examples. I also paired with a senior developer for code reviews, which accelerated my understanding. By the end of the sprint, I delivered a functional, responsive UI that met the project requirements, demonstrating my ability to learn rapidly and apply new knowledge effectively."
+    },
+    {
+      "question": "Tell me about a time when you faced a conflict within a development team while working on a full\u2011stack feature. How did you resolve it?",
+      "answer": "During the development of the Ticket Inquiry System, the backend team wanted to expose a REST endpoint that returned data in a format that didn't align with the frontend's state management strategy. I organized a short meeting where each side presented their constraints and goals. By actively listening, I identified that the discrepancy stemmed from differing assumptions about data shape. I proposed a compromise: adjusting the API to include a pagination field while updating the frontend to handle optional metadata. This collaborative solution satisfied both teams, reduced friction, and improved our overall communication workflow."
+    },
+    {
+      "question": "Describe an instance where you had to balance performance optimization with user experience in a React application. What decisions did you make?",
+      "answer": "While building the Ticket Inquiry System, we noticed the ticket list rendering became sluggish as the number of tickets grew. To maintain a smooth user experience, I first profiled the component using React DevTools, discovering unnecessary re\u2011renders caused by passing new object references as props. I introduced memoization with React.memo and useCallback to stabilize functions, and implemented lazy loading for ticket details using code\u2011splitting. Additionally, I added virtual scrolling for the list, which dramatically reduced DOM nodes. These optimizations improved load times by 40% without sacrificing UI responsiveness, demonstrating a balanced approach to performance and UX."
+    },
+    {
+      "question": "Give an example of how you handled feedback on a UI design you created. What steps did you take after receiving the feedback?",
+      "answer": "After delivering the initial UI mockups for the Ticket Inquiry System, the product manager pointed out that the color contrast did not meet accessibility standards. I thanked them for the insight and reviewed WCAG guidelines to understand the required contrast ratios. I then revised the color palette, ensuring all text met the minimum 4.5:1 ratio, and updated the design system documentation accordingly. I also added automated accessibility testing with axe-core to catch similar issues early. The revised UI passed the accessibility audit, and the stakeholder appreciated the proactive improvements, reinforcing the importance of inclusive design."
+    },
+    {
+      "question": "Can you share a time when you had to prioritize multiple frontend tasks under a tight deadline? How did you decide what to focus on?",
+      "answer": "During the final week of my Ethnus internship, we needed to finalize the Ticket Inquiry System's UI, implement bug fixes, and prepare deployment scripts. I began by listing all pending tasks and estimating their impact on the user experience and release readiness. High\u2011impact items like fixing a broken navigation flow and ensuring form validation were prioritized first. Lower\u2011priority visual tweaks were scheduled for after the release. I communicated the plan to the team, set clear milestones, and used a Kanban board to track progress. This focused approach allowed us to launch on schedule with a stable, functional product."
+    },
+    {
+      "question": "Tell me about a project where you had to collaborate with non\u2011technical stakeholders. How did you ensure their requirements were met in the frontend implementation?",
+      "answer": "In the PDF Research Tool project, the product owner was a researcher with limited technical background. To capture their requirements, I conducted several discovery sessions where I asked open\u2011ended questions about their workflow and pain points. I created low\u2011fidelity wireframes and walked them through each interaction, gathering feedback iteratively. By translating their needs into user stories and acceptance criteria, I ensured the frontend components\u2014such as the document upload and question generation UI\u2014aligned with their expectations. Regular demos kept them engaged, and the final product received positive feedback for its usability and relevance."
+    },
+    {
+      "question": "Describe a situation where you identified a potential security vulnerability in a frontend component. What actions did you take?",
+      "answer": "While reviewing the Ticket Inquiry System's code, I noticed that the client-side stored authentication tokens in localStorage, which could be accessed by malicious scripts. Recognizing the risk of XSS attacks, I proposed moving the token storage to HTTP\u2011only cookies set by the backend. I also added Content Security Policy headers and implemented input sanitization for any user\u2011generated content displayed on the UI. After testing the changes, the application passed security scans, and I documented the new security practices for future developers, thereby reducing the attack surface of the frontend."
+    },
+    {
+      "question": "Give an example of how you used data from an API to improve the user interface of a web application. What challenges did you face?",
+      "answer": "In the Ticket Inquiry System, we consumed a MongoDB\u2011backed REST API that returned ticket statuses as numeric codes. The UI initially displayed these raw numbers, which confused users. I mapped the codes to meaningful labels and icons on the frontend, enhancing clarity. A challenge arose when the API introduced a new status code without documentation. To handle this gracefully, I implemented a fallback mapping that displayed \"Unknown Status\" with a warning icon and logged the occurrence for the backend team. This approach ensured a consistent user experience even when the API evolved unexpectedly."
+    },
+    {
+      "question": "Explain a time when you had to refactor a React component for better maintainability. What was your approach and the outcome?",
+      "answer": "During the early stages of the Ticket Inquiry System, the TicketList component grew to over 300 lines, handling data fetching, filtering, and rendering. To improve maintainability, I extracted data fetching into a custom hook (useTickets) and separated the filtering logic into a utility module. I also broke the UI into smaller presentational components: TicketItem, FilterBar, and Pagination. After refactoring, the component size dropped to under 100 lines, unit tests coverage increased, and future developers could more easily understand and extend the code. The refactor also reduced bugs related to state management."
+    },
+    {
+      "question": "Share an experience where you had to adapt your frontend work to accommodate performance constraints on low\u2011end devices. How did you handle it?",
+      "answer": "When testing the Ticket Inquiry System on older smartphones, the initial load time exceeded 5 seconds due to large bundle size and heavy images. I addressed this by implementing code\u2011splitting with React.lazy and dynamic imports, ensuring only the necessary components loaded initially. I also optimized images using WebP format and lazy\u2011loaded them as they entered the viewport. Additionally, I reduced the use of heavy third\u2011party libraries, replacing them with lightweight alternatives. After these changes, the first\u2011paint time dropped below 2 seconds, providing a smoother experience for users on low\u2011end devices."
+    },
+    {
+      "question": "Describe a moment when you had to mentor or guide a junior developer on a frontend task. What was the outcome?",
+      "answer": "During my internship, a junior intern was assigned to implement the ticket search feature. They struggled with debouncing input to avoid excessive API calls. I paired with them, explaining the concept of debouncing and demonstrating how to use lodash's debounce function within a React hook. I reviewed their pull request, suggested improvements for handling empty queries, and encouraged them to write unit tests. The junior developer successfully delivered the feature, and the search functionality reduced API traffic by 70%. This mentorship not only improved the codebase but also boosted the junior's confidence and skill set."
+    }
+  ]
+}

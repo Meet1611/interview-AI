@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": ".NET Full Stack Developer",
+    "seniority_level": "Senior",
+    "question_type": "mixed",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2025-11-25T12:01:28.860099"
+  },
+  "questions": [
+    {
+      "question": "In ASP.NET Core, which middleware should be placed first in the pipeline to ensure that static files are served efficiently without unnecessary processing?",
+      "options": {
+        "A": "UseRouting",
+        "B": "StaticFiles",
+        "C": "Authentication",
+        "D": "Authorization"
+      },
+      "correct_option": "B",
+      "correct_answer": "StaticFiles middleware should be added early in the pipeline so that requests for static assets are handled directly, bypassing later components like routing, authentication, or MVC processing. Placing it first improves performance and reduces overhead."
+    },
+    {
+      "question": "When using Entity Framework Core, which loading strategy is most appropriate to avoid the N+1 query problem when you need related data for a list of entities?",
+      "options": {
+        "A": "Lazy loading",
+        "B": "Explicit loading",
+        "C": "Eager loading with Include",
+        "D": "No tracking queries"
+      },
+      "correct_option": "C",
+      "correct_answer": "Eager loading with Include tells EF Core to retrieve the related data in the same query, preventing the N+1 problem where separate queries would be issued for each entity's navigation property."
+    },
+    {
+      "question": "What is a common cause of deadlocks when using async/await in a .NET desktop application?",
+      "options": {
+        "A": "Calling ConfigureAwait(false)",
+        "B": "Awaiting a Task without ConfigureAwait",
+        "C": "Blocking on Task.Result or Task.Wait on the UI thread",
+        "D": "Using async void methods"
+      },
+      "correct_option": "C",
+      "correct_answer": "Blocking on Task.Result or Task.Wait on the UI thread can cause a deadlock because the awaited task tries to resume on the captured synchronization context, which is blocked by the synchronous wait."
+    },
+    {
+      "question": "Which of the following front\u2011end state management patterns is most aligned with a .NET Full Stack developer using React for the UI?",
+      "options": {
+        "A": "Redux with immutable reducers",
+        "B": "Two\u2011way data binding with Angular",
+        "C": "ViewState in ASP.NET Web Forms",
+        "D": "SignalR hub state synchronization"
+      },
+      "correct_option": "A",
+      "correct_answer": "Redux provides a predictable, centralized store with immutable reducers, which fits well with React's unidirectional data flow and complements a .NET backend that can expose RESTful APIs."
+    },
+    {
+      "question": "You notice a senior teammate consistently pushes code that fails automated tests. How do you address the situation?",
+      "options": {
+        "A": "Ignore it; the team will catch the bugs later.",
+        "B": "Raise the issue publicly in a team meeting to pressure them.",
+        "C": "Privately discuss the pattern, offer help, and suggest pair\u2011programming to improve quality.",
+        "D": "Escalate immediately to the manager without trying to resolve it yourself."
+      },
+      "correct_option": "C",
+      "correct_answer": "Approaching the teammate privately shows respect, encourages collaboration, and provides an opportunity to mentor or pair\u2011program, which is more likely to lead to lasting improvement than public criticism or escalation."
+    },
+    {
+      "question": "A critical production release is due in two days, but you still have several low\u2011priority bugs to fix. What is the best way to prioritize your work?",
+      "options": {
+        "A": "Finish all low\u2011priority bugs before the release.",
+        "B": "Defer the low\u2011priority bugs, focus on the release, and communicate the trade\u2011off to stakeholders.",
+        "C": "Work on both simultaneously, switching tasks every hour.",
+        "D": "Ask the product owner to cancel the release."
+      },
+      "correct_option": "B",
+      "correct_answer": "Prioritizing the release aligns with business goals. Communicating the trade\u2011off ensures transparency, and low\u2011priority bugs can be scheduled for a later sprint without jeopardizing the deadline."
+    },
+    {
+      "question": "Your team needs to add a new feature that requires a separate microservice for handling payments. Which design decision best supports scalability and independent deployment?",
+      "options": {
+        "A": "Implement the payment logic as a new module within the existing monolithic API.",
+        "B": "Create a standalone .NET Core Web API microservice with its own database and expose it via REST.",
+        "C": "Add the payment code to the front\u2011end React app and call external payment gateways directly.",
+        "D": "Use a shared library that both the API and UI reference for payment processing."
+      },
+      "correct_option": "B",
+      "correct_answer": "A dedicated .NET Core Web API microservice with its own data store allows the payment functionality to scale, be deployed independently, and be isolated for security and compliance reasons."
+    },
+    {
+      "question": "During a production outage, the monitoring system alerts you that the API gateway is returning 502 errors. What is the most effective first step?",
+      "options": {
+        "A": "Immediately restart all backend services.",
+        "B": "Check the health of downstream services and logs for the gateway to identify the failing component.",
+        "C": "Roll back the latest deployment without investigation.",
+        "D": "Notify customers that the issue will be resolved within 24 hours."
+      },
+      "correct_option": "B",
+      "correct_answer": "A 502 error indicates the gateway cannot get a valid response from downstream services. Investigating the health and logs of those services pinpoints the root cause before taking corrective actions."
+    },
+    {
+      "question": "Which technique helps protect an ASP.NET Core application from Cross\u2011Site Request Forgery (CSRF) attacks?",
+      "options": {
+        "A": "Enabling CORS for all origins",
+        "B": "Validating anti\u2011forgery tokens on state\u2011changing requests",
+        "C": "Using HTTPS only",
+        "D": "Implementing input sanitization for all fields"
+      },
+      "correct_option": "B",
+      "correct_answer": "Anti\u2011forgery tokens are unique per user session and must be submitted with POST, PUT, DELETE, etc. Validating them ensures that requests originate from the legitimate site, mitigating CSRF."
+    },
+    {
+      "question": "You are setting up a CI/CD pipeline for a .NET 7 web application. Which sequence of steps ensures a reliable deployment?",
+      "options": {
+        "A": "Build \u2192 Deploy to Production \u2192 Run Unit Tests \u2192 Publish Artifacts",
+        "B": "Run Unit Tests \u2192 Build \u2192 Publish Artifacts \u2192 Deploy to Staging \u2192 Run Integration Tests \u2192 Deploy to Production",
+        "C": "Deploy to Staging \u2192 Build \u2192 Run Unit Tests \u2192 Deploy to Production",
+        "D": "Publish Artifacts \u2192 Run Unit Tests \u2192 Build \u2192 Deploy to Production"
+      },
+      "correct_option": "B",
+      "correct_answer": "Running tests before building ensures code quality. Publishing artifacts after a successful build provides immutable packages. Deploying to a staging environment and running integration tests validates the deployment before promoting to production."
+    }
+  ]
+}

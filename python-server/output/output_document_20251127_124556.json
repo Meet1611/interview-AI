@@ -1,0 +1,48 @@
+{
+  "questions": [
+    {
+      "question": "Can you describe the architecture and technologies used in the Ticket Inquiry System you built during your internship at Ethnus?",
+      "answer": "The Ticket Inquiry System (TIS) is a full\u2011stack web application designed to streamline support ticket management. The front\u2011end is built with React.js, employing functional components and hooks for state management, and styled with CSS modules for modularity. The back\u2011end utilizes Node.js with Express to expose RESTful APIs, handling CRUD operations for tickets stored in a MongoDB database. Authentication is managed via JWT tokens. The application is containerized with Docker for consistent deployment, and CI/CD pipelines on Vercel automate builds. This stack enables real\u2011time updates, scalability, and a responsive user experience."
+    },
+    {
+      "question": "What challenges did you encounter while developing the image captioning model, and how did you address them?",
+      "answer": "Developing the image captioning model presented challenges in handling the high dimensionality of image data and generating coherent textual descriptions. To mitigate this, I leveraged transfer learning with the pre\u2011trained VGG16 network to extract robust feature embeddings, reducing computational load. I paired these embeddings with an LSTM decoder for sequence generation, implementing teacher forcing to improve convergence. Overfitting was addressed via dropout layers and data augmentation (random flips, rotations). Additionally, I fine\u2011tuned hyperparameters such as learning rate and batch size, achieving a precision of 90% on the validation set."
+    },
+    {
+      "question": "Explain the methodology you used for Bitcoin price prediction and how you evaluated its performance.",
+      "answer": "For Bitcoin price prediction, I built a time\u2011series forecasting model using a deep learning architecture combining LSTM layers with dense output nodes. Historical price data was collected via REST APIs, cleaned, and normalized. I engineered features like moving averages, volatility, and lagged returns. The dataset was split into training (70%), validation (15%), and test (15%) sets. Model performance was evaluated using Mean Absolute Percentage Error (MAPE) and Root Mean Squared Error (RMSE), achieving an accuracy of over 80% on a 365\u2011day horizon. Cross\u2011validation and early stopping prevented overfitting, ensuring robust predictions."
+    },
+    {
+      "question": "How does the PDF Research Bot utilize OpenAI's GPT\u20113.5 to assist users, and what are its core functionalities?",
+      "answer": "The PDF Research Bot is a Streamlit web app that interfaces with OpenAI's GPT\u20113.5 via the API. Users upload PDF documents, which are parsed into text chunks using PyPDF2. These chunks are embedded with OpenAI embeddings and stored in a vector store for similarity search. When a user asks a question, the relevant passages are retrieved and fed into GPT\u20113.5 along with the query, prompting the model to generate concise answers and optional follow\u2011up questions. Core functionalities include document ingestion, semantic search, answer generation, and a conversational UI that enhances research efficiency."
+    },
+    {
+      "question": "What is Naive Bayes, and why did you choose it for the spam detection project?",
+      "answer": "Naive Bayes is a probabilistic classifier based on Bayes' theorem, assuming feature independence. It is particularly effective for text classification due to its simplicity and fast training on high\u2011dimensional sparse data. For the spam detection project, I tokenized email content, converted it to term\u2011frequency vectors, and applied Multinomial Naive Bayes. The model achieved high recall and precision with minimal computational resources, making it suitable for real\u2011time filtering. Its interpretability also allowed insight into which words contributed most to spam classification, facilitating further feature engineering."
+    },
+    {
+      "question": "Describe your experience with quant development at Matalia Financial Services and the types of algorithms you worked on.",
+      "answer": "At Matalia Financial Services, I worked as a Quant Developer focusing on algorithmic trading strategies. I implemented statistical arbitrage and momentum\u2011based models using Python and NumPy, integrating them with REST APIs to fetch historical market data. I also explored reinforcement learning agents for trade execution optimization. Emphasis was placed on back\u2011testing frameworks that evaluated Sharpe ratio, drawdown, and turnover. Collaboration with senior quants helped refine feature selection and risk controls, while Dockerized environments ensured reproducible simulations across different market scenarios."
+    },
+    {
+      "question": "How have your coursework and certifications, such as the Amazon ML Summer School, contributed to your skill set in AI/ML?",
+      "answer": "My academic curriculum at VIT covered core AI/ML concepts, including neural networks, computer vision, and NLP, reinforced by hands\u2011on labs. The Amazon ML Summer School expanded my knowledge of large\u2011scale machine learning pipelines, focusing on model deployment, monitoring, and MLOps best practices using SageMaker. Udemy courses in Full\u2011Stack Development and ML/NLP deepened my proficiency in React, Flask, and transformer models. Together, these experiences provided a balanced foundation\u2014solid theoretical understanding complemented by practical, industry\u2011relevant skills for building, scaling, and maintaining AI solutions."
+    },
+    {
+      "question": "What are the key considerations when deploying a machine learning model using Docker and Vercel?",
+      "answer": "Deploying ML models with Docker ensures environment consistency; I containerize the model, its dependencies, and inference code into an image, exposing a REST endpoint via Flask or FastAPI. Vercel excels at serverless front\u2011end hosting; I use it to serve the UI and proxy API calls to the Dockerized backend hosted on a cloud provider (e.g., AWS ECS). Key considerations include managing model size (using model quantization), securing API keys, handling latency (cold starts), and setting up health checks. Monitoring via Prometheus and logging ensures reliability, while CI/CD pipelines automate builds and deployments."
+    },
+    {
+      "question": "Can you discuss a time when you applied data structures and algorithms to optimize a project\u2019s performance?",
+      "answer": "During the development of the Ticket Inquiry System, I identified performance bottlenecks in ticket retrieval. Initially, tickets were fetched with linear scans, leading to O(n) latency. I refactored the data access layer to use indexed MongoDB collections and implemented a priority queue (heap) for sorting tickets by urgency, achieving O(log n) insertion and O(1) peek operations. Additionally, I employed a hash map to cache recent ticket queries, reducing redundant database hits. These optimizations decreased response times from 350\u202fms to under 80\u202fms, significantly enhancing user experience."
+    },
+    {
+      "question": "How do you stay current with emerging technologies in both full\u2011stack development and machine learning?",
+      "answer": "I maintain a disciplined learning routine: weekly I read research papers from arXiv and attend webinars hosted by conferences like NeurIPS. I follow technology blogs (e.g., Medium, Dev.to) for full\u2011stack trends, experimenting with new frameworks such as Next.js or FastAPI in side projects. I contribute to open\u2011source repositories on GitHub, which exposes me to diverse codebases and best practices. Additionally, I complete MOOCs on Coursera and Udemy, and participate in hackathons and Kaggle competitions to apply cutting\u2011edge techniques in real\u2011world scenarios."
+    },
+    {
+      "question": "What soft skills have you cultivated through your internships and projects, and how do they benefit teamwork?",
+      "answer": "Through collaborative internships, I honed communication by presenting model results to non\u2011technical stakeholders, translating complex metrics into actionable insights. I practiced agile teamwork, participating in daily stand\u2011ups, sprint planning, and code reviews, which improved my ability to give and receive constructive feedback. Creative problem\u2011solving emerged as I designed novel pipelines, such as integrating GPT\u20113.5 with PDF parsing. Analytical thinking was essential for debugging model performance issues. These soft skills foster a cohesive team environment, ensuring projects stay on schedule, maintain high quality, and adapt swiftly to evolving requirements."
+    }
+  ]
+}

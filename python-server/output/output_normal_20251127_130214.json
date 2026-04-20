@@ -1,0 +1,112 @@
+[
+  {
+    "question": "What is the primary responsibility of a Product Manager?",
+    "options": {
+      "A": "Writing code for the product",
+      "B": "Defining product vision and roadmap",
+      "C": "Managing the company's finances",
+      "D": "Handling customer support tickets"
+    },
+    "correct_option": "B",
+    "correct_answer": "Defining product vision and roadmap"
+  },
+  {
+    "question": "Which metric best measures product-market fit?",
+    "options": {
+      "A": "Monthly Active Users (MAU)",
+      "B": "Customer Acquisition Cost (CAC)",
+      "C": "Net Promoter Score (NPS)",
+      "D": "Churn Rate"
+    },
+    "correct_option": "C",
+    "correct_answer": "Net Promoter Score (NPS)"
+  },
+  {
+    "question": "In Agile development, what is a 'sprint backlog'?",
+    "options": {
+      "A": "A list of bugs to be fixed after the release",
+      "B": "Features planned for the next quarter",
+      "C": "Prioritized tasks for the current sprint",
+      "D": "Documentation of completed work"
+    },
+    "correct_option": "C",
+    "correct_answer": "Prioritized tasks for the current sprint"
+  },
+  {
+    "question": "Which of the following techniques is used to prioritize features?",
+    "options": {
+      "A": "MoSCoW",
+      "B": "SWOT",
+      "C": "PESTLE",
+      "D": "RACI"
+    },
+    "correct_option": "A",
+    "correct_answer": "MoSCoW"
+  },
+  {
+    "question": "When conducting user interviews, the most important goal is to:",
+    "options": {
+      "A": "Validate the product's UI color scheme",
+      "B": "Uncover user needs and pain points",
+      "C": "Sell the product to the interviewee",
+      "D": "Gather competitor pricing data"
+    },
+    "correct_option": "B",
+    "correct_answer": "Uncover user needs and pain points"
+  },
+  {
+    "question": "A 'minimum viable product' (MVP) is best described as:",
+    "options": {
+      "A": "A fully featured product launched to the market",
+      "B": "A prototype used only for internal testing",
+      "C": "A product with just enough features to test a hypothesis",
+      "D": "An early version with all planned features but low quality"
+    },
+    "correct_option": "C",
+    "correct_answer": "A product with just enough features to test a hypothesis"
+  },
+  {
+    "question": "Which framework helps Product Managers align product strategy with business goals?",
+    "options": {
+      "A": "Kano Model",
+      "B": "Porter's Five Forces",
+      "C": "OKR (Objectives and Key Results)",
+      "D": "BCG Matrix"
+    },
+    "correct_option": "C",
+    "correct_answer": "OKR (Objectives and Key Results)"
+  },
+  {
+    "question": "What does the term 'North Star Metric' refer to?",
+    "options": {
+      "A": "The metric that reflects overall product health and guides decisions",
+      "B": "The geographic location of the target market",
+      "C": "The total number of features planned for the next year",
+      "D": "The average salary of the product team"
+    },
+    "correct_option": "A",
+    "correct_answer": "The metric that reflects overall product health and guides decisions"
+  },
+  {
+    "question": "During a product launch, which activity is NOT typically part of a Product Manager's responsibilities?",
+    "options": {
+      "A": "Coordinating go\u2011to\u2011market strategy",
+      "B": "Writing press releases",
+      "C": "Setting up server infrastructure",
+      "D": "Training sales enablement teams"
+    },
+    "correct_option": "C",
+    "correct_answer": "Setting up server infrastructure"
+  },
+  {
+    "question": "A high churn rate in a SaaS product most likely indicates:",
+    "options": {
+      "A": "Excellent customer retention",
+      "B": "Pricing is too low",
+      "C": "Customers are not finding value",
+      "D": "The product has too many features"
+    },
+    "correct_option": "C",
+    "correct_answer": "Customers are not finding value"
+  }
+]

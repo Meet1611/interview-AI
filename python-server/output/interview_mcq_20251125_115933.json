@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": "Full Stack Developer",
+    "seniority_level": "Senior",
+    "question_type": "mixed",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2025-11-25T11:59:33.437408"
+  },
+  "questions": [
+    {
+      "question": "When designing a RESTful API for a new resource, which of the following URL structures follows best practices?",
+      "options": {
+        "A": "/api/v1/getUser/123",
+        "B": "/api/v1/users/123",
+        "C": "/api/v1/users?id=123",
+        "D": "/api/v1/user/123/details"
+      },
+      "correct_option": "B",
+      "correct_answer": "Option B uses a noun (users) to represent the collection and includes the resource identifier (123) as a path parameter, which aligns with REST conventions. It avoids verbs in the URL and does not misuse query strings for resource identification."
+    },
+    {
+      "question": "In React, which hook combination is most appropriate for fetching data when a component mounts and cleaning up the request if the component unmounts before completion?",
+      "options": {
+        "A": "useEffect with an empty dependency array and a cleanup function returning abortController.abort()",
+        "B": "useMemo to memoize the fetch call",
+        "C": "useCallback to wrap the fetch logic",
+        "D": "useLayoutEffect with a dependency on the fetch function"
+      },
+      "correct_option": "A",
+      "correct_answer": "useEffect with an empty dependency array runs once after the component mounts, making it ideal for initial data fetching. Returning a cleanup function that aborts the request prevents state updates on an unmounted component, avoiding memory leaks."
+    },
+    {
+      "question": "A senior full\u2011stack developer notices that a query on the \"orders\" table is slow despite an index on the \"order_date\" column. Which of the following is the most likely cause?",
+      "options": {
+        "A": "The index is not being used because the query filters on a different column.",
+        "B": "The index is corrupted and needs to be rebuilt.",
+        "C": "The query uses a function on \"order_date\", preventing index usage.",
+        "D": "The table has too few rows for the index to be beneficial."
+      },
+      "correct_option": "C",
+      "correct_answer": "Applying a function (e.g., DATE(order_date) or CAST) on the indexed column typically prevents the optimizer from using the index, leading to a full table scan and slower performance."
+    },
+    {
+      "question": "During a code review, a teammate strongly disagrees with your implementation approach. As a senior developer, what is the best way to handle this situation?",
+      "options": {
+        "A": "Insist that your solution is correct and ask them to accept it.",
+        "B": "Listen to their concerns, discuss the trade\u2011offs, and reach a consensus or compromise.",
+        "C": "Escalate the disagreement to the engineering manager immediately.",
+        "D": "Ignore the feedback and merge the code anyway."
+      },
+      "correct_option": "B",
+      "correct_answer": "Effective collaboration requires active listening and constructive discussion. By examining trade\u2011offs together, you foster mutual respect, improve the solution, and maintain team cohesion."
+    },
+    {
+      "question": "You have multiple high\u2011priority tickets due this sprint, but a critical bug appears in production. How should you prioritize your work?",
+      "options": {
+        "A": "Finish the sprint tickets first; production bugs can wait until the next sprint.",
+        "B": "Immediately switch to fixing the production bug, then reassess the sprint backlog.",
+        "C": "Delegate the bug to a junior developer while you continue with the sprint tasks.",
+        "D": "Ignore the bug until you have a full day to investigate."
+      },
+      "correct_option": "B",
+      "correct_answer": "Production bugs that affect customers must be addressed immediately. After fixing the bug, you can re\u2011evaluate the sprint backlog and adjust scope or negotiate with stakeholders."
+    },
+    {
+      "question": "Your web application experiences a sudden spike in traffic, causing response times to degrade. Which short\u2011term action should you take first?",
+      "options": {
+        "A": "Refactor the entire codebase for better performance.",
+        "B": "Add more application servers behind the load balancer.",
+        "C": "Implement caching for frequently accessed data.",
+        "D": "Switch the database to a different vendor."
+      },
+      "correct_option": "C",
+      "correct_answer": "Implementing caching (e.g., in\u2011memory or CDN) can quickly reduce load on backend services and improve response times, providing immediate relief while longer\u2011term scaling measures are planned."
+    },
+    {
+      "question": "When deciding between a monolithic architecture and microservices for a new product, which factor most strongly favors a microservices approach?",
+      "options": {
+        "A": "The product will have a single, simple feature set.",
+        "B": "The team is small and prefers a unified codebase.",
+        "C": "Different parts of the system need to be scaled independently and evolve at different speeds.",
+        "D": "The organization wants to minimize operational overhead."
+      },
+      "correct_option": "C",
+      "correct_answer": "Microservices excel when distinct components have independent scaling, deployment, and evolution requirements. This allows teams to iterate on services without impacting unrelated parts."
+    },
+    {
+      "question": "Which technique is most effective for preventing Cross\u2011Site Scripting (XSS) attacks in a React application?",
+      "options": {
+        "A": "Using the dangerouslySetInnerHTML prop for all dynamic content.",
+        "B": "Escaping user\u2011generated content before rendering it.",
+        "C": "Disabling JavaScript in the browser.",
+        "D": "Storing all data in localStorage."
+      },
+      "correct_option": "B",
+      "correct_answer": "Escaping or sanitizing user\u2011generated content before inserting it into the DOM prevents malicious scripts from executing. React already escapes content by default, and avoiding dangerouslySetInnerHTML further reduces risk."
+    },
+    {
+      "question": "A junior developer on your team is struggling to understand asynchronous JavaScript patterns. What is the most supportive way to help them improve?",
+      "options": {
+        "A": "Assign them a completely unrelated task to avoid the issue.",
+        "B": "Give a brief lecture and then leave them to figure it out alone.",
+        "C": "Pair program on a small async feature, explain promises, async/await, and common pitfalls.",
+        "D": "Tell them to read the official documentation and report back."
+      },
+      "correct_option": "C",
+      "correct_answer": "Pair programming provides hands\u2011on learning, immediate feedback, and a safe environment to ask questions, which accelerates understanding of asynchronous patterns."
+    },
+    {
+      "question": "During a production outage, the monitoring system shows a sudden increase in 500 errors from the API gateway. What is the best immediate step?",
+      "options": {
+        "A": "Roll back the most recent deployment.",
+        "B": "Restart the database server.",
+        "C": "Check the gateway logs to identify the failing downstream service.",
+        "D": "Notify customers that the issue will be fixed in a few days."
+      },
+      "correct_option": "C",
+      "correct_answer": "Investigating gateway logs pinpoints which downstream service is generating the 500 errors, allowing you to focus remediation efforts quickly. Rolling back or restarting without diagnosis may be unnecessary."
+    }
+  ]
+}

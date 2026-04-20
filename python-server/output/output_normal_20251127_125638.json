@@ -1,0 +1,112 @@
+[
+  {
+    "question": "Which of the following best describes a Product Manager's primary responsibility?",
+    "options": {
+      "A": "Writing code for the product",
+      "B": "Defining product vision and strategy",
+      "C": "Managing the company's finances",
+      "D": "Designing marketing campaigns"
+    },
+    "correct_option": "B",
+    "correct_answer": "Defining product vision and strategy"
+  },
+  {
+    "question": "What framework is commonly used by Product Managers to prioritize features?",
+    "options": {
+      "A": "SWOT analysis",
+      "B": "Porter's Five Forces",
+      "C": "RICE scoring",
+      "D": "PESTLE analysis"
+    },
+    "correct_option": "C",
+    "correct_answer": "RICE scoring"
+  },
+  {
+    "question": "In Agile development, which ceremony is the Product Manager (or PO) most involved in?",
+    "options": {
+      "A": "Sprint Retrospective",
+      "B": "Daily Stand\u2011up",
+      "C": "Sprint Review",
+      "D": "Backlog Grooming"
+    },
+    "correct_option": "D",
+    "correct_answer": "Backlog Grooming"
+  },
+  {
+    "question": "Which metric would a Product Manager use to assess user engagement?",
+    "options": {
+      "A": "Net Promoter Score (NPS)",
+      "B": "Customer Acquisition Cost (CAC)",
+      "C": "Monthly Active Users (MAU)",
+      "D": "Burn Rate"
+    },
+    "correct_option": "C",
+    "correct_answer": "Monthly Active Users (MAU)"
+  },
+  {
+    "question": "When conducting market research, a Product Manager wants to understand unmet customer needs. Which method is most appropriate?",
+    "options": {
+      "A": "A/B testing",
+      "B": "Customer interviews",
+      "C": "Load testing",
+      "D": "Competitive price analysis"
+    },
+    "correct_option": "B",
+    "correct_answer": "Customer interviews"
+  },
+  {
+    "question": "Which document outlines the high\u2011level requirements and acceptance criteria for a product feature?",
+    "options": {
+      "A": "Product Vision Statement",
+      "B": "Roadmap",
+      "C": "Feature Specification (Spec)",
+      "D": "Business Model Canvas"
+    },
+    "correct_option": "C",
+    "correct_answer": "Feature Specification (Spec)"
+  },
+  {
+    "question": "A Product Manager notices a high churn rate after the free trial ends. Which hypothesis is most plausible?",
+    "options": {
+      "A": "The product is too expensive",
+      "B": "The onboarding experience is confusing",
+      "C": "The server uptime is low",
+      "D": "The marketing copy is inaccurate"
+    },
+    "correct_option": "B",
+    "correct_answer": "The onboarding experience is confusing"
+  },
+  {
+    "question": "Which of the following is a leading indicator of product\u2011market fit?",
+    "options": {
+      "A": "Revenue growth",
+      "B": "Customer acquisition cost",
+      "C": "Percentage of users who become repeat customers",
+      "D": "Gross margin"
+    },
+    "correct_option": "C",
+    "correct_answer": "Percentage of users who become repeat customers"
+  },
+  {
+    "question": "When a Product Manager says \"We need a MVP,\" what does MVP stand for?",
+    "options": {
+      "A": "Most Valuable Product",
+      "B": "Minimum Viable Product",
+      "C": "Maximum Value Proposition",
+      "D": "Managed Version Prototype"
+    },
+    "correct_option": "B",
+    "correct_answer": "Minimum Viable Product"
+  },
+  {
+    "question": "In a product roadmap, which time horizon typically represents short\u2011term initiatives?",
+    "options": {
+      "A": "1\u20112 years",
+      "B": "6\u201112 months",
+      "C": "3\u20116 months",
+      "D": "12\u201124 months"
+    },
+    "correct_option": "C",
+    "correct_answer": "3\u20116 months"
+  }
+]

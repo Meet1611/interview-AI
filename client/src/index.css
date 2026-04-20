@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(14deg);
+  }
+
+  20% {
+    transform: rotate(-8deg);
+  }
+
+  30% {
+    transform: rotate(14deg);
+  }
+
+  40% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+
+  60% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-wave {
+  animation: wave 1.5s ease-in-out infinite;
+  display: inline-block;
+  transform-origin: 70% 70%;
+  transition: transform 0.3s ease-in-out;
+}
+
+.pdf-export-mode .no-print {
+  display: none !important;
+  /* Use !important to override Tailwind's utility classes like 'flex' */
+}
+
+/* This class will ensure all answers are expanded for the PDF capture,
+   regardless of their current state in the UI. */
+.pdf-export-mode .collapsible-content {
+  max-height: 9999px !important;
+  /* A large value to ensure it's fully visible */
+  opacity: 1 !important;
+  visibility: visible !important;
+}

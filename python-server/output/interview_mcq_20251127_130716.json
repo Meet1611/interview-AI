@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": "Product Manager",
+    "seniority_level": "Senior",
+    "question_type": "mixed",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2025-11-27T13:07:16.024887"
+  },
+  "questions": [
+    {
+      "question": "Which metric is most appropriate for measuring the success of a new feature aimed at increasing user engagement?",
+      "options": {
+        "A": "Monthly Recurring Revenue (MRR)",
+        "B": "Net Promoter Score (NPS)",
+        "C": "Daily Active Users (DAU)",
+        "D": "Customer Acquisition Cost (CAC)"
+      },
+      "correct_option": "C",
+      "correct_answer": "Daily Active Users (DAU) directly reflects how often users interact with the product, making it the most relevant metric for gauging engagement of a new feature."
+    },
+    {
+      "question": "A senior product manager is asked to prioritize a backlog with conflicting stakeholder requests. Which framework helps balance business value, effort, and risk?",
+      "options": {
+        "A": "MoSCoW",
+        "B": "RICE",
+        "C": "Kano Model",
+        "D": "SWOT Analysis"
+      },
+      "correct_option": "B",
+      "correct_answer": "The RICE framework (Reach, Impact, Confidence, Effort) quantifies each item\u2019s value, effort, and risk, providing a data\u2011driven way to resolve conflicts among stakeholders."
+    },
+    {
+      "question": "During a sprint review, a developer points out that a recently shipped feature caused a regression in performance. As the product manager, what is the best immediate action?",
+      "options": {
+        "A": "Schedule a post\u2011mortem after the sprint ends",
+        "B": "Roll back the release immediately",
+        "C": "Ask the team to fix the issue in the next sprint without informing users",
+        "D": "Communicate the issue to customers and prioritize a hotfix"
+      },
+      "correct_option": "D",
+      "correct_answer": "Transparent communication with customers maintains trust, and prioritizing a hotfix addresses the regression quickly while the team works on a solution."
+    },
+    {
+      "question": "Which of the following best describes a \"Jobs\u2011to\u2011Be\u2011Done\" (JTBD) interview technique?",
+      "options": {
+        "A": "Asking users to rank features by importance",
+        "B": "Understanding the underlying motivations and desired outcomes behind a user\u2019s behavior",
+        "C": "Measuring how long users spend on each screen",
+        "D": "Collecting Net Promoter Score after product launch"
+      },
+      "correct_option": "B",
+      "correct_answer": "JTBD focuses on uncovering the deeper motivations and desired outcomes that drive user behavior, rather than surface\u2011level preferences or usage metrics."
+    },
+    {
+      "question": "A senior product manager needs to decide whether to build a native mobile app or a responsive web app for a new service. Which factor is least relevant to this decision?",
+      "options": {
+        "A": "Target audience\u2019s device preferences",
+        "B": "Development team\u2019s expertise",
+        "C": "The color scheme of the brand",
+        "D": "Performance requirements of the core functionality"
+      },
+      "correct_option": "C",
+      "correct_answer": "While brand colors are important for UI design, they do not influence the strategic choice between native and responsive web solutions."
+    },
+    {
+      "question": "When conducting a competitive analysis, which insight provides the greatest strategic advantage for a senior product manager?",
+      "options": {
+        "A": "Number of features each competitor offers",
+        "B": "Pricing tiers and revenue models",
+        "C": "User interface color palettes",
+        "D": "Headquarters location of each competitor"
+      },
+      "correct_option": "B",
+      "correct_answer": "Understanding competitors' pricing and revenue models reveals market expectations and potential monetization strategies, informing product positioning and pricing decisions."
+    },
+    {
+      "question": "A cross\u2011functional team is consistently missing sprint goals due to unclear requirements. Which behavior should the product manager demonstrate to improve the situation?",
+      "options": {
+        "A": "Assign blame to the engineering team for missed deadlines",
+        "B": "Facilitate clearer user story grooming sessions and ensure acceptance criteria are well defined",
+        "C": "Reduce the sprint length to two weeks without changing the process",
+        "D": "Increase the number of features in each sprint to boost velocity"
+      },
+      "correct_option": "B",
+      "correct_answer": "Improving grooming and acceptance criteria clarifies expectations, enabling the team to deliver more predictably and meet sprint goals."
+    },
+    {
+      "question": "Which scenario best illustrates the use of a \"North Star Metric\" for a product manager?",
+      "options": {
+        "A": "Tracking the number of bugs fixed each week",
+        "B": "Measuring the total number of user sign\u2011ups per month",
+        "C": "Monitoring the average time users spend on the onboarding flow",
+        "D": "Focusing on the metric that directly reflects the product\u2019s core value proposition and long\u2011term growth"
+      },
+      "correct_option": "D",
+      "correct_answer": "A North Star Metric captures the core value delivered to users and aligns the organization around a single, growth\u2011driving indicator."
+    },
+    {
+      "question": "In a situation where data from A/B testing is inconclusive, what is the most appropriate next step for a senior product manager?",
+      "options": {
+        "A": "Launch the feature to all users regardless of the result",
+        "B": "Discard the test and move on to a new idea",
+        "C": "Analyze the test design for statistical power and consider running a larger sample or longer test",
+        "D": "Ask the engineering team to implement a different solution immediately"
+      },
+      "correct_option": "C",
+      "correct_answer": "Reviewing statistical power and possibly expanding the sample size ensures the test results are reliable before making a product decision."
+    },
+    {
+      "question": "A senior product manager is mentoring a junior PM who struggles with stakeholder communication. Which piece of advice will be most effective?",
+      "options": {
+        "A": "Send lengthy email updates to keep everyone informed",
+        "B": "Schedule regular, concise sync meetings and use visual roadmaps to align expectations",
+        "C": "Avoid stakeholder meetings to reduce conflict",
+        "D": "Only communicate when there is a problem"
+      },
+      "correct_option": "B",
+      "correct_answer": "Regular, concise syncs combined with visual roadmaps keep stakeholders aligned, build trust, and prevent misunderstandings."
+    }
+  ]
+}

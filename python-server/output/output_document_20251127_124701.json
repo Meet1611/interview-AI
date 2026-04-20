@@ -1,0 +1,48 @@
+{
+  "questions": [
+    {
+      "question": "Can you describe the architecture and technologies used in the Ticket Inquiry System (TIS) project you built during your MERN Full Stack Developer internship?",
+      "answer": "The Ticket Inquiry System (TIS) is a web\u2011based application built using the MERN stack. The front\u2011end is implemented with React.js for a responsive user interface, leveraging Redux for state management and Material\u2011UI for styling. The back\u2011end uses Node.js with Express to expose RESTful APIs, and MongoDB serves as the NoSQL database for storing tickets, user data, and inquiry logs. Authentication is handled via JWT tokens. The application is containerized with Docker, deployed on Vercel for the front\u2011end and on a cloud VM for the API, ensuring scalability and easy CI/CD integration via GitHub Actions."
+    },
+    {
+      "question": "What machine learning techniques did you apply in the Image Detection Model that generates captions, and how did you achieve a 90% precision score?",
+      "answer": "The Image Detection Model combines a convolutional neural network (CNN) based on VGG16 for feature extraction with a sequence\u2011to\u2011sequence decoder for caption generation. I fine\u2011tuned the pre\u2011trained VGG16 on the MS\u2011COCO dataset, then used an LSTM network to translate image embeddings into textual captions. To improve precision, I applied data augmentation, dropout regularization, and a beam search during inference. The model was trained with the Adam optimizer and a learning rate scheduler. Evaluation using BLEU and METEOR metrics yielded a 90% precision, indicating high relevance of generated captions to the ground truth."
+    },
+    {
+      "question": "Explain the methodology and evaluation metrics you used for the Bitcoin Price Prediction model developed during your AI and Machine Learning internship.",
+      "answer": "The Bitcoin Price Prediction model is a deep learning regression system using a stacked LSTM architecture to capture temporal dependencies in historical price data. I collected daily OHLCV data via REST APIs, performed feature engineering (moving averages, RSI), and normalized inputs. The model was trained for 200 epochs with early stopping based on validation loss. Evaluation employed Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and R\u00b2 score, achieving an accuracy of over 80% in predicting price movements within a 365\u2011day horizon. Cross\u2011validation and hyperparameter tuning with GridSearch further enhanced robustness."
+    },
+    {
+      "question": "How does the PDF Research Bot leverage OpenAI's GPT\u20113.5 to assist users in researching PDF documents, and what challenges did you encounter during development?",
+      "answer": "The PDF Research Bot is a Streamlit web app that extracts text from uploaded PDFs using PyMuPDF, then constructs prompts for OpenAI's GPT\u20113.5 to generate relevant questions and answers. The workflow involves chunking the document into manageable sections, feeding each chunk to the language model with a context\u2011preserving prompt, and aggregating responses. Challenges included handling token limits for large PDFs, ensuring factual consistency, and managing latency. I mitigated these by implementing dynamic chunk sizing, caching intermediate embeddings, and using asynchronous API calls. The final system provides concise, context\u2011aware Q&A, improving research efficiency."
+    },
+    {
+      "question": "Describe the Naive Bayes Spam Detection model you built, including the feature extraction process and its performance characteristics.",
+      "answer": "The Spam Detection system employs a multinomial Naive Bayes classifier trained on a labeled email dataset. I pre\u2011processed emails by tokenizing, lowercasing, and removing stop words, then converted text into numerical features using TF\u2011IDF vectorization. The model learns the likelihood of word occurrences in spam versus ham classes. I performed 5\u2011fold cross\u2011validation, achieving an accuracy of 96% and an F1\u2011score of 0.95, indicating balanced precision and recall. The simplicity of Naive Bayes enables fast inference, making it suitable for real\u2011time email filtering, while the TF\u2011IDF representation captures informative word patterns."
+    },
+    {
+      "question": "What were your responsibilities as a Quant Developer at Matalia Financial Services, and how did you apply algorithms and trading bots in that role?",
+      "answer": "At Matalia Financial Services, I was responsible for designing and prototyping algorithmic trading strategies using Python. I integrated multiple REST APIs to fetch historical market data, implemented time\u2011series analysis, and built back\u2011testing frameworks to evaluate strategy performance. I developed trading bots that executed orders based on signal generation from machine\u2011learning models, such as mean\u2011reversion and momentum algorithms. Additionally, I optimized latency by employing asynchronous requests and vectorized computations with NumPy. The role required rigorous testing, risk assessment, and documentation to ensure compliance with financial regulations."
+    },
+    {
+      "question": "How have your coursework and certifications, such as the Amazon ML Summer School and Udemy Full Stack Development, contributed to your skill set in both machine learning and web development?",
+      "answer": "The Amazon ML Summer School deepened my understanding of large\u2011scale machine learning pipelines, covering topics like distributed training, model monitoring, and MLOps, which I applied to productionizing the Bitcoin predictor. Udemy's Full Stack Development course provided hands\u2011on experience with modern web technologies, including React, Node.js, and Docker, directly influencing the design of the Ticket Inquiry System. Complementary certifications in NLP and Python from NPTEL reinforced my ability to preprocess data and build language models. Together, these programs bridged theory and practice, enabling me to develop end\u2011to\u2011end AI\u2011driven applications with robust front\u2011end interfaces."
+    },
+    {
+      "question": "What data structures and algorithms are you most comfortable with, and can you give an example of how you used them in a project?",
+      "answer": "I am proficient with arrays, linked lists, hash tables, trees (binary search trees, AVL), graphs, and priority queues. In the ride\u2011sharing modeling project, I implemented a Dijkstra\u2011based shortest\u2011path algorithm on a weighted graph representing city roads to compute optimal pick\u2011up routes. I stored vehicle locations in a hash map for O(1) access, and used a min\u2011heap priority queue to efficiently retrieve the next closest driver. This combination reduced computational complexity from O(n\u00b2) to O((V+E)logV), enabling real\u2011time matching for thousands of requests during simulation."
+    },
+    {
+      "question": "Can you discuss a challenging bug you encountered while containerizing your MERN application with Docker, and how you resolved it?",
+      "answer": "During Dockerization of the MERN application, the React front\u2011end could not communicate with the Node.js API due to mismatched network configurations. The containerized front\u2011end attempted to reach \"localhost:5000\", which referenced its own container instead of the API. I resolved this by defining a custom Docker network and using service names defined in docker\u2011compose.yml for inter\u2011container communication. Additionally, I set environment variables for API base URLs and updated the React proxy configuration. After rebuilding the images, the containers communicated seamlessly, and the application functioned as expected in the isolated environment."
+    },
+    {
+      "question": "How do you approach testing and validation for machine learning models to ensure reliability before deployment?",
+      "answer": "My testing workflow includes unit tests for data preprocessing pipelines, integration tests for model inference, and statistical validation of model performance. I split data into training, validation, and hold\u2011out test sets, using cross\u2011validation to assess variance. Metrics such as accuracy, precision, recall, ROC\u2011AUC, and calibration curves are monitored. I also perform robustness checks like adversarial noise testing and sensitivity analysis to data drift. For deployment, I containerize the model with Docker, implement health\u2011check endpoints, and set up automated monitoring to track prediction latency and performance decay, triggering retraining when thresholds are breached."
+    },
+    {
+      "question": "What soft skills do you consider most important for a full\u2011stack developer working in interdisciplinary AI teams, and how have you demonstrated them?",
+      "answer": "Effective communication, teamwork, and creative problem\u2011solving are vital. In my internships, I regularly coordinated with data scientists, product managers, and UI/UX designers, translating model requirements into API specifications and ensuring front\u2011end compatibility. I facilitated sprint planning meetings, documented decisions in Confluence, and used GitHub pull\u2011request reviews to maintain code quality. When encountering ambiguous requirements, I organized brainstorming sessions to explore multiple solutions, ultimately selecting the most scalable approach. My ability to articulate technical concepts to non\u2011technical stakeholders helped align project goals and accelerated delivery timelines."
+    }
+  ]
+}

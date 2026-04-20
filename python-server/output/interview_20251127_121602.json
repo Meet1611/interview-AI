@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "job_title": "Software Engineer",
+    "seniority_level": "Mid-level",
+    "document_type": "Resume",
+    "question_type": "technical",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2025-11-27T12:16:02.181071"
+  },
+  "questions": [
+    {
+      "question": "Explain how you would integrate a Retrieval\u2011Augmented Generation (RAG) pipeline for multi\u2011language document QA that can ingest PDFs, CSVs, and Excel files.",
+      "answer": "To build a multi\u2011language RAG pipeline, first extract raw text using language\u2011specific parsers: PDFMiner or PyMuPDF for PDFs, pandas.read_csv for CSVs, and openpyxl for Excel. Normalize Unicode, detect language with langdetect, and route each segment to a language\u2011aware embedding model (e.g., multilingual sentence\u2011transformers). Store embeddings in a vector store such as Chroma or FAISS. When a user asks a question, embed the query, retrieve the top\u2011k relevant passages, and prepend them to the prompt for a LLM like GPT\u20114. Finally, post\u2011process the LLM output to ensure language consistency and cite source documents."
+    },
+    {
+      "question": "Describe the steps you would take to reduce a machine\u2011learning API\u2019s response time by 20% using data\u2011sanity checks before model training.",
+      "answer": "Start by profiling the API to locate bottlenecks; typically, data loading and validation dominate. Introduce a lightweight pre\u2011validation layer that checks schema, missing values, and out\u2011of\u2011range features using Pandas or FastAPI dependencies, rejecting bad payloads early. Cache frequently accessed reference data (e.g., encoders) in memory with LRU caches. Parallelize feature engineering with joblib or Dask to utilize multiple cores. Move heavy transformations to a batch preprocessing job and store results in a feature store (e.g., Feast). Finally, benchmark latency before and after each change, aiming for at least a 20\u202f% reduction."
+    },
+    {
+      "question": "Compare instance segmentation and object detection in PyTorch for detecting car surface defects, and discuss the trade\u2011offs you would consider.",
+      "answer": "Object detection (e.g., Faster R-CNN, YOLO) outputs bounding boxes and class labels, which is fast and sufficient when precise defect shape isn\u2019t needed. Instance segmentation (e.g., Mask R\u2011CNN, Detectron2) adds pixel\u2011level masks, providing exact defect contours useful for area calculations or downstream repair estimates. The trade\u2011off is computational cost: segmentation models require more GPU memory and inference time, often 2\u20113\u00d7 slower than detection models. For a real\u2011time QA system, detection may be preferred; for a detailed reporting tool, segmentation\u2019s richer output justifies the overhead. Choose based on latency requirements and the need for precise geometry."
+    },
+    {
+      "question": "How would you set up MLflow to track experiments for a 30\u2011plus\u2011class car\u2011view classification task using PyTorch?",
+      "answer": "Create an MLflow tracking server (local or hosted) and configure the PyTorch training script to log parameters, metrics, and artifacts via mlflow.pytorch.log_model. Log hyperparameters such as learning rate, batch size, optimizer, and data augmentation settings. After each epoch, record validation accuracy, loss, and per\u2011class precision/recall as metrics. Save the trained model checkpoint as an artifact and register it in the Model Registry for versioning. Use MLflow\u2019s UI to compare runs, filter by tags (e.g., \"car_view\"), and select the best model for deployment. Automate logging with a decorator or a custom callback to ensure consistency."
+    },
+    {
+      "question": "Outline how you would deploy a Streamlit app that performs OCR on digital odometer readings, ensuring a high mean\u2011average\u2011precision (mAP).",
+      "answer": "First, train a custom object detection model (e.g., YOLOv5) on annotated odometer digit images, targeting >95\u202f% mAP. Export the model to ONNX for faster inference. In the Streamlit app, create a file uploader, then preprocess the image (grayscale, contrast enhancement). Run the ONNX model using onnxruntime, extract bounding boxes and confidence scores, and apply non\u2011maximum suppression. Post\u2011process detections to order digits based on x\u2011coordinate, concatenate them, and display the result. Cache the model with @st.cache_resource to avoid reloading, and monitor latency to keep the UI responsive."
+    },
+    {
+      "question": "Discuss the advantages of using LangChain with GPT\u20113.5\u2011turbo for summarizing large GitHub repositories, and how you would handle repositories with thousands of files.",
+      "answer": "LangChain provides modular chains for chunking, retrieval, and prompting, which simplifies handling large codebases. By splitting each file into logical chunks (e.g., functions or classes) and embedding them with a lightweight model, you can retrieve the most relevant pieces for a higher\u2011level summary, reducing token usage. For thousands of files, implement a two\u2011stage approach: first, a coarse relevance filter based on file paths and language, then detailed chunk retrieval for selected files. Use LangChain\u2019s \u201cmap\u2011reduce\u201d pattern to generate per\u2011file summaries and then combine them into a repository\u2011level overview, staying within GPT\u20113.5\u2011turbo\u2019s context window."
+    },
+    {
+      "question": "Explain how you would combine YOLO and OpenCV to count objects on a manufacturing line at 50\u202fFPS, and what optimizations you would apply to maintain performance.",
+      "answer": "Deploy a lightweight YOLOv8n model exported to TensorRT for ultra\u2011fast inference. Capture video frames with OpenCV\u2019s VideoCapture, resizing them to the model\u2019s input resolution. Run inference on the GPU, filter detections by confidence and class, then use OpenCV\u2019s contour analysis to track object centroids across frames. Apply a simple Kalman filter or SORT tracker to avoid double\u2011counting. To sustain 50\u202fFPS, batch process frames (e.g., process every second frame), use asynchronous GPU streams, and pin memory for faster host\u2011device transfers. Profile the pipeline and eliminate bottlenecks such as excessive I/O or Python\u2011level loops."
+    },
+    {
+      "question": "Describe a strategy for building a custom data annotation pipeline using LabelMe and LabelImg for training object detection models.",
+      "answer": "Start by defining a clear taxonomy of classes and annotation guidelines. Use LabelMe for polygon\u2011based annotations when precise shape matters, and LabelImg for rectangular bounding boxes for faster labeling. Create a shared project folder in a cloud storage bucket (e.g., S3) and sync it with annotators via a version\u2011controlled repo. Automate conversion scripts that transform LabelMe JSON and LabelImg XML files into a unified COCO or YOLO format. Incorporate quality checks: a validation script that flags missing attributes, overlapping boxes, or inconsistent class names. Finally, generate a training\u2011ready dataset and log annotation statistics (e.g., number of instances per class) for monitoring."
+    },
+    {
+      "question": "How would you design an MLOps pipeline that incorporates RAG, model inference, and monitoring for a material\u2011property prediction system similar to the Inverse Prediction flow you built?",
+      "answer": "Orchestrate the pipeline with a workflow engine like Airflow or Prefect. Stage 1 extracts documents, runs a multilingual RAG pipeline, and stores retrieved context in a vector DB. Stage 2 feeds the context plus ingredient features into a regression model (e.g., XGBoost or a neural net) hosted as a FastAPI service behind a load balancer. Use Docker containers and Kubernetes for scalability. Implement monitoring with Prometheus: track request latency, error rates, and data drift metrics (e.g., distribution changes in ingredient features). Set up alerts via Grafana and automate model retraining when drift exceeds thresholds, feeding new data back into the RAG store."
+    },
+    {
+      "question": "Compare FastAPI and Flask for serving a machine\u2011learning model in production, focusing on concurrency, scalability, and developer ergonomics.",
+      "answer": "FastAPI is built on Starlette and uses ASGI, enabling asynchronous request handling and native support for HTTP/2, which yields higher concurrency out\u2011of\u2011the\u2011box compared to Flask\u2019s WSGI model. FastAPI also provides automatic OpenAPI schema generation, type\u2011checked request bodies, and dependency injection, improving developer productivity and reducing boiler\u2011plate. Flask is simpler and has a larger ecosystem of extensions, but achieving the same level of concurrency requires adding a server like Gunicorn with gevent workers. For a production ML service expecting many simultaneous inference calls, FastAPI\u2019s async capabilities and built\u2011in validation make it more scalable, while Flask remains a solid choice for smaller, synchronous workloads."
+    },
+    {
+      "question": "What considerations would you make when choosing between Python, C++, and Java for implementing a high\u2011performance data\u2011sanity validation layer in an MLOps workflow?",
+      "answer": "Python offers rapid development and rich libraries (pandas, pydantic) but may become a bottleneck for large\u2011scale validation due to GIL and interpreted overhead. C++ provides native speed and fine\u2011grained memory control, ideal for processing millions of rows in real time, but increases development complexity and integration effort with the rest of the Python\u2011centric stack. Java strikes a balance with strong multithreading, mature data\u2011processing frameworks (Apache Beam, Spark), and easier deployment in enterprise environments. Choose Python for prototype or low\u2011volume checks, C++ when latency is critical (e.g., streaming validation), and Java when the validation must integrate with existing JVM\u2011based pipelines or require robust concurrency without native extensions."
+    }
+  ]
+}
