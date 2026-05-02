@@ -395,7 +395,6 @@ const Generator = () => {
 
     const onSubmit = async (data) => {
         setIsLoading(true);
-        console.log(data);
 
         const dataToPass = {
             "job_title": data.jobTitle,
@@ -408,28 +407,26 @@ const Generator = () => {
             "model": data.model
         };
 
-        console.log(dataToPass);
-
         try {
             const response = await axios.post('http://localhost:8000/generate_questions', dataToPass);
-            console.log("Python response : ", response);
+
             setQuestionData(response.data);
         } catch (err) {
-            console.log("Error in generating the questions : ", err);
+
         }
         setIsLoading(false);
     };
 
     return (
-        <div className='max-w-7xl mx-auto'>
-            <div className='flex flex-col gap-2 items-center justify-center mt-8'>
-                <h1 className='text-[45px] font-montserrat font-bold tracking-wider bg-gradient-to-r from-[#3c8dff] via-[#0b4bb1] to-[#040b80] bg-clip-text text-transparent'>Free Interview Questions Generator</h1>
-                <p className='text-gray-800 text-[20px] opacity-85'>Get tailored interview questions for any job, skill level, or industry in seconds.</p>
+        <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+            <div className='flex flex-col gap-2 items-center justify-center mt-6 md:mt-8'>
+                <h1 className='text-2xl sm:text-3xl md:text-[45px] font-montserrat font-bold tracking-wider bg-gradient-to-r from-[#3c8dff] via-[#0b4bb1] to-[#040b80] bg-clip-text text-transparent text-center'>Free Interview Questions Generator</h1>
+                <p className='text-gray-800 text-base sm:text-lg md:text-[20px] opacity-85 text-center'>Get tailored interview questions for any job, skill level, or industry in seconds.</p>
             </div>
-            <div className='p-5 mt-7 max-w-[1500px] mx-auto'>
-                <div className='flex flex-col gap-12 p-6 w-full bg-white mx-auto rounded-2xl border border-[#e5e5e5] shadow-[0_4px_40px_rgba(11,75,177,0.2)] transition-shadow hover:shadow-[0_6px_40px_rgba(11,75,177,0.25)]'>
-                    <form onSubmit={handleSubmit(onSubmit)} className='flex gap-3 w-full'>
-                        <div className='flex-1 min-w-[150px]'>
+            <div className='p-2 sm:p-5 mt-4 md:mt-7 w-full mx-auto'>
+                <div className='flex flex-col gap-6 md:gap-12 p-4 md:p-6 w-full bg-white mx-auto rounded-2xl border border-[#e5e5e5] shadow-[0_4px_40px_rgba(11,75,177,0.2)] transition-shadow hover:shadow-[0_6px_40px_rgba(11,75,177,0.25)]'>
+                    <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col lg:flex-row gap-4 w-full'>
+                        <div className='w-full lg:flex-1'>
                             <JobTitleSelect control={control} name="jobTitle" error={errors.jobTitle} />
                             {errors.jobTitle && <p className="text-red-500 text-xs mt-1">{errors.jobTitle.message}</p>}
                         </div>
@@ -469,7 +466,7 @@ const Generator = () => {
                             />
                             {errors.level && <p className="text-red-500 text-xs mt-1">{errors.level.message}</p>}
                         </div>
-                        <div className='flex-1 min-w-[150px]'>
+                        <div className='w-full lg:flex-1'>
                             <Controller
                                 control={control}
                                 name="type"
@@ -505,7 +502,7 @@ const Generator = () => {
                             />
                             {errors.type && <p className="text-red-500 text-xs mt-1">{errors.type.message}</p>}
                         </div>
-                        <div className='flex-1 min-w-[150px]'>
+                        <div className='w-full lg:flex-1'>
                             <Controller
                                 control={control}
                                 name="format"
@@ -542,7 +539,7 @@ const Generator = () => {
                             />
                             {errors.format && <p className="text-red-500 text-xs mt-1">{errors.format.message}</p>}
                         </div>
-                        <div className='flex-1 min-w-[150px]'>
+                        <div className='w-full lg:flex-1'>
                             <Controller
                                 control={control}
                                 name="model"
@@ -580,7 +577,7 @@ const Generator = () => {
                         </div>
                         <button
                             type="submit"
-                            className='flex gap-3 max-h-9 bg-gradient-to-r from-[#1864c6] to-[#183ea3] text-white rounded-lg px-6 py-7 transition-all duration-300 font-poppins font-semibold items-center justify-center'
+                            className='flex gap-3 w-full lg:w-auto bg-gradient-to-r from-[#1864c6] to-[#183ea3] text-white rounded-lg px-6 py-4 lg:self-start transition-all duration-300 font-poppins font-semibold items-center justify-center'
                         >
                             {isLoading ? (
                                 <>

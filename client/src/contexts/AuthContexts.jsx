@@ -21,9 +21,6 @@ export const AuthProvider = ({ children }) => {
       setUser(storedUser);
       setToken(storedToken);
     }
-    
-    console.log(storedUser);
-    console.log(storedToken);
     setLoading(false); // Mark auth check as complete
   }, []);
 
@@ -32,9 +29,6 @@ export const AuthProvider = ({ children }) => {
     setToken(jwtToken);
     localStorage.setItem("user", JSON.stringify(userData));
     localStorage.setItem("token", jwtToken);
-
-    console.log(userData);
-    console.log(jwtToken);
   };
 
   const logout = () => {

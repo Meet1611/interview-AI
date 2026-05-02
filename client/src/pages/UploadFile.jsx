@@ -41,8 +41,6 @@ const UploadFile = () => {
 
     const onSubmit = async (data) => {
         setIsLoading(true);
-        console.log("Form Data:", data);
-        console.log("Uploaded File:", uploadedFile);
 
         // --- MODIFICATION START ---
         // Create a FormData object
@@ -60,10 +58,7 @@ const UploadFile = () => {
         formData.append('answer_length', "medium");     // Hardcoded
         formData.append('model', data.model);
 
-        // Optional: Log FormData contents to verify
-        for (let [key, value] of formData.entries()) {
-            console.log(`${key}:`, value);
-        }
+
 
         try {
             // Send the FormData object directly. Axios will set the correct
@@ -73,10 +68,10 @@ const UploadFile = () => {
                     'Content-Type': 'multipart/form-data'
                 }
             });
-            console.log("Python response : ", response);
+
             setQuestionData(response.data);
         } catch (err) {
-            console.log("Error in generating the questions : ", err);
+
             // More detailed error logging for 422 errors
             if (err.response && err.response.status === 422) {
                 console.error("Validation Error Details:", err.response.data.detail);
@@ -116,7 +111,6 @@ const UploadFile = () => {
             return;
         }
         handleFileUpload(file);
-        console.log();
 
     };
 
@@ -142,7 +136,6 @@ const UploadFile = () => {
             lastModified: new Date(file.lastModified).toLocaleDateString()
         };
         setUploadedFile({ file, info: fileInfo });
-        console.log(file.name);
     }, []);
 
     const handleCancel = () => {
@@ -150,13 +143,13 @@ const UploadFile = () => {
     }
 
     return (
-        <div className='max-w-7xl mx-auto flex justify-center items-center'>
+        <div className='max-w-7xl mx-auto flex justify-center items-center px-4 py-8'>
             {!uploadedFile ? (
-                <div className='mx-auto'>
-                    <h3 className="text-2xl font-bold mb-6 text-center text-gray-800">
+                <div className='w-full max-w-[500px] mx-auto'>
+                    <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center text-gray-800">
                         📤 Upload Your File
                     </h3>
-                    <div className="w-[500px] bg-white rounded-lg p-6 shadow-lg border border-gray-200">
+                    <div className="bg-white rounded-lg p-4 sm:p-6 shadow-lg border border-gray-200">
                         <div
                             className={`flex flex-col items-center gap-4 rounded-lg border-2 border-dashed ${isDragging
                                 ? "border-[#0c7ff2] bg-blue-50"
@@ -184,8 +177,8 @@ const UploadFile = () => {
                         </div>
                     </div>
                 </div>) : (
-                <div className='flex flex-col justify-center items-center'>
-                    <div className="w-[500px] bg-white rounded-lg p-4 shadow-md border border-gray-200 flex items-center justify-between">
+                <div className='flex flex-col justify-center items-center w-full'>
+                    <div className="w-full max-w-[500px] bg-white rounded-lg p-4 shadow-md border border-gray-200 flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-600">
                                 <FileText className="w-6 h-6" />
@@ -208,10 +201,10 @@ const UploadFile = () => {
                         </button>
                     </div>
 
-                    <div className='p-5 mt-7 max-w-[1500px] mx-auto'>
-                        <div className='flex flex-col gap-12 p-6 w-full bg-white mx-auto rounded-2xl border border-[#e5e5e5] shadow-[0_4px_40px_rgba(11,75,177,0.2)] transition-shadow hover:shadow-[0_6px_40px_rgba(11,75,177,0.25)]'>
-                            <form onSubmit={handleSubmit(onSubmit)} className='flex gap-3 w-full'>
-                                <div className='flex-1 min-w-[150px]'>
+                    <div className='p-2 sm:p-5 mt-4 md:mt-7 w-full mx-auto'>
+                        <div className='flex flex-col gap-6 md:gap-12 p-4 md:p-6 w-full bg-white mx-auto rounded-2xl border border-[#e5e5e5] shadow-[0_4px_40px_rgba(11,75,177,0.2)] transition-shadow hover:shadow-[0_6px_40px_rgba(11,75,177,0.25)]'>
+                            <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col lg:flex-row gap-4 w-full'>
+                                <div className='w-full lg:flex-1'>
                                     <JobTitleSelect control={control} name="jobTitle" error={errors.jobTitle} />
                                     {errors.jobTitle && <p className="text-red-500 text-xs mt-1">{errors.jobTitle.message}</p>}
                                 </div>
@@ -251,7 +244,7 @@ const UploadFile = () => {
                                     />
                                     {errors.level && <p className="text-red-500 text-xs mt-1">{errors.level.message}</p>}
                                 </div>
-                                <div className='flex-1 min-w-[150px]'>
+                                <div className='w-full lg:flex-1'>
                                     <Controller
                                         control={control}
                                         name="type"
@@ -287,7 +280,7 @@ const UploadFile = () => {
                                     />
                                     {errors.type && <p className="text-red-500 text-xs mt-1">{errors.type.message}</p>}
                                 </div>
-                                <div className='flex-1 min-w-[150px]'>
+                                <div className='w-full lg:flex-1'>
                                     <Controller
                                         control={control}
                                         name="format"
@@ -324,7 +317,7 @@ const UploadFile = () => {
                                     />
                                     {errors.format && <p className="text-red-500 text-xs mt-1">{errors.format.message}</p>}
                                 </div>
-                                <div className='flex-1 min-w-[150px]'>
+                                <div className='w-full lg:flex-1'>
                                     <Controller
                                         control={control}
                                         name="model"
@@ -362,7 +355,7 @@ const UploadFile = () => {
                                 </div>
                                 <button
                                     type="submit"
-                                    className='flex gap-3 max-h-9 bg-gradient-to-r from-[#1864c6] to-[#183ea3] text-white rounded-lg px-6 py-7 transition-all duration-300 font-poppins font-semibold items-center justify-center'
+                                    className='flex gap-3 w-full lg:w-auto bg-gradient-to-r from-[#1864c6] to-[#183ea3] text-white rounded-lg px-6 py-4 lg:self-start transition-all duration-300 font-poppins font-semibold items-center justify-center'
                                 >
                                     {isLoading ? (
                                         <>

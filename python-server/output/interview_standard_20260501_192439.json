@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "job_title": "Full Stack Developer",
+    "seniority_level": "Mid-level",
+    "question_type": "situational",
+    "question_format": "standard",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "llama-3.3-70b-versatile",
+    "generated_at": "2026-05-01T19:24:39.104748"
+  },
+  "questions": [
+    {
+      "question": "If you were working on a project and realized that the deadline was unrealistic, what steps would you take to communicate this to your team and stakeholders?",
+      "answer": "I would immediately discuss the issue with my team, and then schedule a meeting with stakeholders to explain the situation and propose a revised timeline."
+    },
+    {
+      "question": "How would you handle a situation where a junior developer on your team is struggling to meet the project's coding standards?",
+      "answer": "I would offer guidance and support, provide code reviews, and create a plan for the junior developer to improve their skills and meet the project's requirements."
+    },
+    {
+      "question": "If a critical bug was discovered in a project you led, how would you handle it and what steps would you take to resolve the issue?",
+      "answer": "I would assemble a team to identify the root cause, develop a fix, and implement a solution, while also communicating the status to stakeholders and ensuring the fix is thoroughly tested."
+    },
+    {
+      "question": "What would you do if you were tasked with integrating a new technology into an existing project, but the team was resistant to the change?",
+      "answer": "I would explain the benefits of the new technology, provide training and support, and involve the team in the integration process to ensure a smooth transition."
+    },
+    {
+      "question": "How would you prioritize tasks when working on a project with multiple stakeholders and conflicting requirements?",
+      "answer": "I would communicate with stakeholders to understand their needs, identify the most critical tasks, and use agile methodologies to prioritize and manage the workload."
+    },
+    {
+      "question": "If a project was behind schedule, what strategies would you use to get it back on track?",
+      "answer": "I would assess the project's status, identify the bottlenecks, and develop a revised plan, which might include re-prioritizing tasks, allocating additional resources, or negotiating a revised deadline."
+    },
+    {
+      "question": "How would you handle a situation where a team member is not pulling their weight and is impacting the project's progress?",
+      "answer": "I would discuss the issue with the team member, set clear expectations, and develop a plan to get them back on track, which might include additional training or support."
+    },
+    {
+      "question": "What would you do if you discovered a security vulnerability in a project you were working on?",
+      "answer": "I would immediately notify the team and stakeholders, develop a plan to fix the vulnerability, and implement the solution as soon as possible to minimize the risk."
+    },
+    {
+      "question": "If you were tasked with leading a project with a very tight deadline, how would you ensure that the project is completed on time?",
+      "answer": "I would create a detailed project plan, prioritize tasks, and allocate resources effectively, while also maintaining open communication with the team and stakeholders to ensure everyone is aligned and working towards the deadline."
+    },
+    {
+      "question": "How would you handle a situation where a stakeholder is requesting a significant change to the project's scope?",
+      "answer": "I would discuss the impact of the change with the stakeholder, assess the feasibility of the request, and negotiate a solution that meets the stakeholder's needs while minimizing the impact on the project's timeline and budget."
+    }
+  ]
+}

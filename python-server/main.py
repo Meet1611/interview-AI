@@ -1,7 +1,8 @@
 import os
+import io
 import json
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from groq import AsyncGroq
@@ -160,6 +161,148 @@ async def generate_questions_endpoint(request: InterviewRequest):
     output, file_info = await generate_and_save_questions(request)
     output["file_info"] = file_info
     return output
+
+
+# --- Document Text Extraction ---
+def get_text_from_pdf(file_stream: io.BytesIO) -> str:
+    import PyPDF2
+    text = ""
+    try:
+        pdf_reader = PyPDF2.PdfReader(file_stream)
+        for page in pdf_reader.pages:
+            text += page.extract_text() or ""
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error reading PDF: {e}")
+    return text
+
+def get_text_from_docx(file_stream: io.BytesIO) -> str:
+    import docx
+    text = ""
+    try:
+        doc = docx.Document(file_stream)
+        for para in doc.paragraphs:
+            text += para.text + "\n"
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error reading DOCX: {e}")
+    return text
+
+def get_text_from_txt(file_stream: io.BytesIO) -> str:
+    try:
+        content_bytes = file_stream.read()
+        return content_bytes.decode('utf-8')
+    except UnicodeDecodeError:
+        file_stream.seek(0)
+        content_bytes = file_stream.read()
+        return content_bytes.decode('latin-1')
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error reading TXT: {e}")
+
+
+@app.post("/generate-questions-from-document")
+async def create_questions_from_document(
+    file: UploadFile = File(..., description="Document to analyze (PDF, DOCX, or TXT)."),
+    job_title: str = Form(...),
+    seniority_level: Literal["Entry-level", "Mid-level", "Senior", "Any"] = Form(...),
+    document_type: str = Form(...),
+    question_type: Literal["technical", "behavioral", "situational", "mixed"] = Form(default="mixed"),
+    question_level: Literal["easy", "medium", "hard"] = Form(default="medium"),
+    num_questions: int = Form(default=5),
+    answer_length: Literal["short", "medium", "detailed"] = Form(default="medium"),
+    model: Literal[
+        "llama3-8b-8192",
+        "llama3-70b-8192",
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "llama-3.3-70b-versatile",
+        "openai/gpt-oss-120b",
+        "moonshotai/kimi-k2-instruct",
+        "deepseek-r1-distill-llama-70b"
+    ] = Form(default="llama3-8b-8192")
+):
+    """Receives a document and parameters, extracts text, and generates tailored interview questions."""
+    contents = await file.read()
+    file_stream = io.BytesIO(contents)
+    filename = file.filename or ""
+
+    if filename.endswith('.pdf'):
+        document_text = get_text_from_pdf(file_stream)
+    elif filename.endswith('.docx'):
+        document_text = get_text_from_docx(file_stream)
+    elif filename.endswith('.txt'):
+        document_text = get_text_from_txt(file_stream)
+    else:
+        raise HTTPException(status_code=400, detail="Unsupported file type. Use .pdf, .docx, or .txt.")
+
+    if not document_text:
+        raise HTTPException(status_code=400, detail="Could not extract text from the document.")
+
+    answer_length_map = {"short": "50", "medium": "100", "detailed": "200"}
+    max_words = answer_length_map.get(answer_length, "100")
+
+    question_type_guidance = {
+        "technical": "Focus on specific skills, tools, or concepts relevant to the role.",
+        "behavioral": "Assess soft skills, leadership, or teamwork.",
+        "situational": "Present hypothetical scenarios requiring problem-solving.",
+        "mixed": "Include a balanced mix of technical, behavioral, and situational questions."
+    }
+
+    prompt = f"""
+    You are an expert hiring assistant. Create a JSON object with interview questions
+    based on BOTH the criteria AND the document content.
+
+    **Criteria:**
+    - Job Role: "{job_title}"
+    - Seniority Level: "{seniority_level}"
+    - Question Type: "{question_type}" ({question_type_guidance.get(question_type, '')})
+    - Difficulty: "{question_level}"
+    - Number of Questions: {num_questions}
+    - Answer Length: ~{max_words} words per answer.
+
+    **Document Content ({document_type}):**
+    ---
+    {document_text}
+    ---
+
+    Return a single valid JSON object: {{"questions": [{{"question": "...", "answer": "..."}}]}}
+    """
+
+    try:
+        chat_completion = await client.chat.completions.create(
+            messages=[{"role": "user", "content": prompt}],
+            model=model,
+            response_format={"type": "json_object"},
+            temperature=0.5,
+        )
+        content = chat_completion.choices[0].message.content
+        parsed_data = json.loads(content)
+        questions_and_answers = parsed_data.get("questions", [])
+
+        if not isinstance(questions_and_answers, list) or not questions_and_answers:
+            raise ValueError("The AI model returned an unexpected or empty data structure.")
+    except json.JSONDecodeError:
+        raise HTTPException(status_code=500, detail="The AI model's output was not valid JSON.")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"An unexpected error occurred: {str(e)}")
+
+    output = {
+        "metadata": {
+            "job_title": job_title, "seniority_level": seniority_level,
+            "document_type": document_type, "question_type": question_type,
+            "question_level": question_level, "num_questions": num_questions,
+            "answer_length": answer_length, "model": model,
+            "generated_at": datetime.now().isoformat()
+        },
+        "questions": questions_and_answers
+    }
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filepath = f"output/interview_document_{timestamp}.json"
+    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    with open(filepath, "w") as f:
+        json.dump(output, f, indent=2)
+
+    output["file_info"] = f"Saved to {filepath}"
+    return output
+
 
 if __name__ == "__main__":
     import uvicorn

@@ -20,7 +20,6 @@ const GoogleOneTapLogin = () => {
         google_id: payload.sub,
       };
 
-      console.log("User Info:", userToSave);
 
       axios
         .post("http://localhost:5158/api/auth/googleLogin", userToSave)
@@ -32,7 +31,7 @@ const GoogleOneTapLogin = () => {
         });
     },
     onError: () => {
-      console.log("One Tap Login Failed");
+
     },
   });
 

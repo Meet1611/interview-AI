@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": "Frontend Developer",
+    "seniority_level": "Senior",
+    "question_type": "behavioral",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-05-01T19:19:39.688086"
+  },
+  "questions": [
+    {
+      "question": "A senior frontend developer notices tension between two team members over differing opinions on UI implementation. What is the most effective first step to resolve the conflict?",
+      "options": {
+        "A": "Take sides with the developer whose approach aligns with your personal preference.",
+        "B": "Facilitate a private meeting with both members to understand each perspective and find common ground.",
+        "C": "Escalate the issue immediately to the engineering manager without attempting mediation.",
+        "D": "Ignore the conflict, assuming it will resolve itself over time."
+      },
+      "correct_option": "B",
+      "correct_answer": "Facilitating a private, neutral discussion allows the senior developer to uncover the root causes, encourage empathy, and guide the team toward a mutually acceptable solution, which is essential for maintaining a collaborative environment."
+    },
+    {
+      "question": "You have three high\u2011priority frontend tasks due next week: a critical bug fix, a new feature for a major client, and refactoring legacy code. How should you prioritize them?",
+      "options": {
+        "A": "Start with the refactoring, as clean code will make the other tasks easier later.",
+        "B": "Address the critical bug first, then the client feature, and finally the refactoring.",
+        "C": "Begin with the new feature to impress the client, then handle the bug and refactoring.",
+        "D": "Work on all three simultaneously to make progress on each."
+      },
+      "correct_option": "B",
+      "correct_answer": "A critical bug that impacts users should be fixed immediately. After stabilizing the product, the client\u2011facing feature takes precedence, and refactoring can be scheduled once the urgent work is completed."
+    },
+    {
+      "question": "A junior developer repeatedly submits code with accessibility oversights. As a senior frontend developer, what is the best way to mentor them?",
+      "options": {
+        "A": "Publicly point out the mistakes during the next sprint review to set an example.",
+        "B": "Assign them only backend tasks until they improve.",
+        "C": "Pair program with them on a task, demonstrate accessibility best practices, and provide resources for learning.",
+        "D": "Ignore the issue; they will eventually learn on their own."
+      },
+      "correct_option": "C",
+      "correct_answer": "Pair programming offers hands\u2011on guidance, allows the senior to model proper techniques, and provides immediate feedback, fostering growth while maintaining a supportive environment."
+    },
+    {
+      "question": "Stakeholders provide vague requirements for a new dashboard. What is the most effective approach for a senior frontend developer?",
+      "options": {
+        "A": "Start building based on assumptions and adjust later if feedback arrives.",
+        "B": "Schedule a clarification meeting to gather detailed user stories and acceptance criteria.",
+        "C": "Reject the project until the requirements are fully documented.",
+        "D": "Delegate the requirement gathering to a junior developer."
+      },
+      "correct_option": "B",
+      "correct_answer": "Clarifying requirements early prevents rework and ensures the delivered product meets stakeholder expectations, demonstrating proactive communication and leadership."
+    },
+    {
+      "question": "When optimizing a complex UI, you must choose between a highly performant solution that is hard to maintain and a more readable solution that is slightly slower. What should a senior frontend developer prioritize?",
+      "options": {
+        "A": "Always choose performance over maintainability, regardless of the impact.",
+        "B": "Select the readable solution if the performance impact is within acceptable limits.",
+        "C": "Implement the performant solution and hide the complexity with comments.",
+        "D": "Avoid both solutions and rewrite the feature from scratch."
+      },
+      "correct_option": "B",
+      "correct_answer": "If the performance difference is negligible for users, maintainability and team productivity take precedence, ensuring long\u2011term code health while still meeting performance goals."
+    },
+    {
+      "question": "Your team\u2019s code review process has become a bottleneck, causing delays. As a senior frontend developer, what is the best way to improve it?",
+      "options": {
+        "A": "Eliminate code reviews to speed up delivery.",
+        "B": "Introduce a checklist, set a maximum review time, and rotate reviewers to distribute workload.",
+        "C": "Require every reviewer to approve all changes regardless of content.",
+        "D": "Assign a single senior engineer to approve all pull requests."
+      },
+      "correct_option": "B",
+      "correct_answer": "A structured checklist and time limits streamline reviews while maintaining quality, and rotating reviewers spreads knowledge and prevents overload."
+    },
+    {
+      "question": "During a sprint demo, a product owner expresses disappointment that the UI does not match their vision, even though the specifications were approved. How should you respond?",
+      "options": {
+        "A": "Defend the work by stating the team followed the approved specs.",
+        "B": "Apologize, ask clarifying questions to understand the gap, and propose a plan to align the UI with expectations.",
+        "C": "Ignore the feedback and move on to the next agenda item.",
+        "D": "Blame the design team for the mismatch."
+      },
+      "correct_option": "B",
+      "correct_answer": "Acknowledging the concern, seeking clarification, and offering a corrective plan demonstrates accountability, empathy, and a commitment to delivering value."
+    },
+    {
+      "question": "Your organization decides to adopt a new JavaScript framework for future projects. As a senior frontend developer, what is the most effective way to lead this transition?",
+      "options": {
+        "A": "Mandate that everyone switch immediately without training.",
+        "B": "Create a migration plan, provide learning resources, run workshops, and pilot the framework on a small project.",
+        "C": "Reject the change and continue using the current stack.",
+        "D": "Leave the decision to junior developers to experiment on their own."
+      },
+      "correct_option": "B",
+      "correct_answer": "A structured migration plan with training and a pilot project reduces risk, builds competence, and ensures a smooth adoption across the team."
+    },
+    {
+      "question": "You need to explain why a certain UI decision (e.g., lazy loading images) is important to a non\u2011technical marketing manager. Which approach is most effective?",
+      "options": {
+        "A": "Use technical jargon to demonstrate expertise.",
+        "B": "Provide a concise analogy that relates to user experience and business impact, such as faster page loads leading to higher conversion rates.",
+        "C": "Send them a lengthy technical document to read later.",
+        "D": "Avoid the conversation and let the manager figure it out."
+      },
+      "correct_option": "B",
+      "correct_answer": "Translating technical benefits into business outcomes with simple analogies helps non\u2011technical stakeholders understand the value and supports informed decision\u2011making."
+    },
+    {
+      "question": "After several intense sprints, you notice signs of burnout among team members, including yourself. What is the most appropriate action for a senior frontend developer?",
+      "options": {
+        "A": "Push through the workload to meet the deadline, ignoring the signs.",
+        "B": "Discuss workload concerns with the team lead, propose realistic timelines, and encourage breaks or a short sprint pause.",
+        "C": "Quit the project immediately.",
+        "D": "Assign all remaining tasks to junior developers to reduce personal stress."
+      },
+      "correct_option": "B",
+      "correct_answer": "Addressing burnout proactively by communicating with leadership and adjusting expectations protects team health, maintains productivity, and demonstrates responsible leadership."
+    }
+  ]
+}

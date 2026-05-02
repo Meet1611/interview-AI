@@ -419,9 +419,9 @@ const InterviewQuestions = ({ data }) => {
     return (
         <div ref={printRef} className="max-w-4xl mx-auto p-6 sm:p-8">
             {/* --- Metadata and Global Controls --- */}
-            <div className="mb-8">
-                <div className='flex justify-between'>
-                    <h1 className="text-3xl font-extrabold text-gray-900 mb-2">
+            <div className="mb-6 md:mb-8">
+                <div className='flex flex-col md:flex-row justify-between items-start gap-4'>
+                    <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-gray-900 leading-tight">
                         {data.metadata.job_title} ({data.metadata.seniority_level}) Interview Questions
                     </h1>
                     <div className='no-print flex items-center gap-3'>
@@ -435,10 +435,10 @@ const InterviewQuestions = ({ data }) => {
                         </button>
                         <button
                             onClick={handleDownloadPdf}
-                            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-100 transition-colors duration-200 shadow-sm"
+                            className="flex items-center gap-2 px-3 sm:px-4 py-2 border border-gray-300 rounded-lg text-gray-700 bg-white hover:bg-gray-100 transition-colors duration-200 shadow-sm"
                         >
                             <svg
-                                className="w-5 h-[22px] text-gray-700"
+                                className="w-5 h-5 sm:h-[22px] text-gray-700"
                                 fill="none"
                                 stroke="currentColor"
                                 viewBox="0 0 24 24"
@@ -451,7 +451,7 @@ const InterviewQuestions = ({ data }) => {
                                     d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"
                                 />
                             </svg>
-                            {/* <span>Download</span> */}
+                            <span className='hidden xs:inline'>Download</span>
                         </button>
                     </div>
 
@@ -464,25 +464,17 @@ const InterviewQuestions = ({ data }) => {
                     Generated: {new Date(data.metadata.generated_at).toLocaleString()}
                 </p>
                 {/* --- Main Controls: Expand/Collapse and Copy All --- */}
-                <div className="no-print mt-6 flex items-center justify-between">
+                <div className="no-print mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <label className="flex items-center cursor-pointer">
                         <div className="relative">
                             <input type="checkbox" className="sr-only" checked={allQuestionsOpen} onChange={toggleAllQuestions} />
-                            <div className={`block w-14 h-8 rounded-full transition duration-300 ${allQuestionsOpen ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
-                            <div className={`absolute left-1 top-1 w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ${allQuestionsOpen ? 'translate-x-6' : ''}`}></div>
+                            <div className={`block w-12 h-7 sm:w-14 sm:h-8 rounded-full transition duration-300 ${allQuestionsOpen ? 'bg-blue-600' : 'bg-gray-300'}`}></div>
+                            <div className={`absolute left-1 top-1 w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ${allQuestionsOpen ? 'translate-x-5 sm:translate-x-6' : ''}`}></div>
                         </div>
-                        <span className="ml-3 text-gray-700 font-medium">{allQuestionsOpen ? 'Collapse All' : 'Expand All'}</span>
+                        <span className="ml-3 text-gray-700 font-medium text-sm sm:text-base">{allQuestionsOpen ? 'Collapse All' : 'Expand All'}</span>
                     </label>
                     {/* --- Copy All Button --- */}
-                    <div className="relative">
-                        {/* <button
-                            onClick={copyAll}
-                            className="flex items-center px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200"
-                        >
-                            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                            Copy All
-                        </button>
-                        {copiedStatus.all && <span className="absolute -right-20 top-1/2 -translate-y-1/2 text-sm text-green-600 font-semibold transition-opacity duration-300">Copied!</span>} */}
+                    <div className="relative w-full sm:w-auto">
                         <button
                             onClick={handleCopyAll}
                             disabled={isCopied}
@@ -512,8 +504,6 @@ const InterviewQuestions = ({ data }) => {
                     </div>
                 </div>
             </div>
-
-            {/* --- Questions Section --- */}
             <div className="space-y-4">
                 {data.questions.map((item, index) => (
                     <div key={index} className="border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300">

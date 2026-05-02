@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": "Frontend Developer",
+    "seniority_level": "Senior",
+    "question_type": "behavioral",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "generated_at": "2026-05-01T19:20:44.045080"
+  },
+  "questions": [
+    {
+      "question": "As a senior frontend developer, you're leading a team on a critical project. One team member consistently misses deadlines, impacting the project timeline. How do you handle this situation?",
+      "options": {
+        "A": "Publicly address the team member's tardiness during a team meeting.",
+        "B": "Have a one-on-one conversation with the team member to understand the reasons and work on a plan.",
+        "C": "Reassign tasks to other team members to compensate for the delays.",
+        "D": "Escalate the issue to your manager without discussing it with the team member."
+      },
+      "correct_option": "B",
+      "correct_answer": "Addressing the issue privately shows empathy and allows for a constructive conversation to find a solution."
+    },
+    {
+      "question": "You're working on a complex feature that requires input from multiple team members. How do you prioritize and manage the input to ensure the feature meets all requirements?",
+      "options": {
+        "A": "Rely on your own judgment and make decisions without consulting the team.",
+        "B": "Hold a lengthy meeting with all team members to discuss every detail.",
+        "C": "Use project management tools to track input and ensure everyone is aligned.",
+        "D": "Delegate the task to a junior team member to handle."
+      },
+      "correct_option": "C",
+      "correct_answer": "Using project management tools ensures transparency, organization, and that all voices are heard."
+    },
+    {
+      "question": "A junior developer on your team is struggling with a task. How do you assist them?",
+      "options": {
+        "A": "Take over the task and complete it yourself.",
+        "B": "Provide a detailed step-by-step guide without explaining the reasoning.",
+        "C": "Guide them through the problem-solving process to help them understand.",
+        "D": "Tell them to figure it out on their own."
+      },
+      "correct_option": "C",
+      "correct_answer": "Mentoring helps the junior developer learn and grow, increasing their confidence and skills."
+    },
+    {
+      "question": "Your team is facing a tight deadline, and one member suggests a shortcut that could compromise quality. How do you respond?",
+      "options": {
+        "A": "Agree to the shortcut to meet the deadline.",
+        "B": "Politely decline, explaining the potential risks and suggesting alternative solutions.",
+        "C": "Put it to a team vote to decide.",
+        "D": "Ignore the suggestion and continue with the original plan."
+      },
+      "correct_option": "B",
+      "correct_answer": "Maintaining quality is crucial; explaining the risks helps the team understand the importance of the decision."
+    },
+    {
+      "question": "You're tasked with giving feedback on a colleague's code. How do you approach this?",
+      "options": {
+        "A": "Critically point out mistakes without suggestions for improvement.",
+        "B": "Focus solely on positive aspects to avoid hurting feelings.",
+        "C": "Provide constructive feedback focusing on the code, not the person.",
+        "D": "Delegate the feedback to another team member."
+      },
+      "correct_option": "C",
+      "correct_answer": "Constructive feedback is essential for growth and improvement, and focusing on the code helps keep the feedback objective."
+    },
+    {
+      "question": "A team member comes to you with a brilliant idea that could change the project's direction. How do you handle it?",
+      "options": {
+        "A": "Immediately dismiss the idea without discussion.",
+        "B": "Tell the team member to implement the idea on their own.",
+        "C": "Discuss the idea with the team and assess its feasibility and impact.",
+        "D": "Only consider the idea if it aligns with your initial plan."
+      },
+      "correct_option": "C",
+      "correct_answer": "Openly discussing the idea allows for a thorough evaluation of its merits and potential impact on the project."
+    },
+    {
+      "question": "The project you're working on is not aligning with the business goals as expected. What steps do you take?",
+      "options": {
+        "A": "Continue with the project as planned, hoping for better results.",
+        "B": "Discuss the misalignment with the team and stakeholders to find a solution.",
+        "C": "Unilaterally decide to change the project's direction.",
+        "D": "Report the issue to your manager without proposing solutions."
+      },
+      "correct_option": "B",
+      "correct_answer": "Collaborating with the team and stakeholders helps identify the root cause and find a suitable adjustment."
+    },
+    {
+      "question": "You're faced with conflicting priorities from different stakeholders. How do you manage this?",
+      "options": {
+        "A": "Prioritize tasks based on your own judgment.",
+        "B": "Seek input from all stakeholders to understand their perspectives.",
+        "C": "Focus on completing tasks that are easiest first.",
+        "D": "Escalate the issue to your manager to resolve."
+      },
+      "correct_option": "B",
+      "correct_answer": "Understanding all stakeholders' perspectives allows for informed decisions that balance competing priorities."
+    },
+    {
+      "question": "A team member is not contributing equally to the team's efforts. How do you address this?",
+      "options": {
+        "A": "Address the issue publicly to set an example.",
+        "B": "Have a private conversation to understand their perspective and find a solution.",
+        "C": "Reduce their responsibilities without discussion.",
+        "D": "Ignore the issue, hoping it resolves itself."
+      },
+      "correct_option": "B",
+      "correct_answer": "Private discussion allows for a constructive conversation and finding a collaborative solution."
+    },
+    {
+      "question": "The team is struggling with communication and collaboration. What initiative do you take?",
+      "options": {
+        "A": "Implement a new tool without consulting the team.",
+        "B": "Organize a team-building event to improve morale.",
+        "C": "Establish regular check-ins and encourage open communication.",
+        "D": "Do nothing, assuming the issue will resolve on its own."
+      },
+      "correct_option": "C",
+      "correct_answer": "Regular check-ins and open communication channels help address issues proactively and foster a collaborative environment."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "job_title": "Full Stack Developer",
+    "seniority_level": "Entry-level",
+    "document_type": "Assignment",
+    "question_type": "technical",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-05-01T19:44:17.292821"
+  },
+  "questions": [
+    {
+      "question": "Explain how you would structure a full\u2011stack application using the MERN stack with Clean Architecture principles. Include the responsibilities of each layer and how data flows between them.",
+      "answer": "In a Clean Architecture\u2011styled MERN app, the code is divided into four concentric layers: Entities (domain models), Use Cases (business logic), Interface Adapters (controllers, repositories, DTOs) and Frameworks/Drivers (Express server, React UI, MongoDB). The React front\u2011end communicates with Express via REST or GraphQL, sending request DTOs. Controllers translate these into use\u2011case inputs, which invoke business rules defined in the Use Cases layer. Use Cases interact with repository interfaces; concrete implementations in the Interface Adapters layer use Mongoose to persist data. This separation keeps business logic independent of UI or database, improves testability, and eases future tech swaps."
+    },
+    {
+      "question": "Describe how SignalR can be integrated into a React and ASP.NET Core application to provide real\u2011time notifications, and outline any considerations for scaling the solution.",
+      "answer": "SignalR provides a persistent WebSocket\u2011based connection between the client and server. In an ASP.NET Core backend, you define a Hub class with methods like SendNotification. In React, you use the @microsoft/signalr client library to create a HubConnection, start it, and subscribe to hub events, updating component state on receipt. For scaling, you must avoid a single\u2011server bottleneck; use a backplane such as Azure SignalR Service or Redis to broadcast messages across multiple server instances. Also handle reconnection logic, authentication via JWT claims, and limit message size to keep latency low. Monitoring connection health and implementing throttling are essential for production stability."
+    },
+    {
+      "question": "What are the advantages of using TanStack Query (React Query) for server\u2011state management, and how would you implement caching for a list of job postings in a MERN application?",
+      "answer": "TanStack Query abstracts data fetching, caching, synchronization, and background updates, reducing boilerplate and preventing stale UI. It automatically deduplicates requests, retries on failure, and provides out\u2011of\u2011the\u2011box pagination and infinite scrolling. To cache job postings, you define a query key like ['jobs', {page, filters}] and a fetch function that calls the Express endpoint. TanStack Query stores the response in its cache; subsequent renders with the same key retrieve data instantly. You can set staleTime to keep data fresh for a defined period, enable refetchOnWindowFocus for automatic updates, and use queryClient.invalidateQueries(['jobs']) after creating or editing a posting to refresh the list."
+    },
+    {
+      "question": "Outline the steps to securely integrate Razorpay payment gateway in a .NET Core backend, including handling webhooks and protecting sensitive data.",
+      "answer": "First, install the Razorpay .NET SDK and store the API key and secret in environment variables or Azure Key Vault. Create an endpoint that generates an order by calling Razorpay's Orders API, passing amount, currency, and receipt ID. Return the order ID to the React front\u2011end, which uses Razorpay Checkout to collect payment details. For security, never expose the secret key to the client. Implement a webhook endpoint in .NET Core to receive payment status events; verify the webhook signature using the secret to ensure authenticity. Update the order status in the database only after successful verification, and respond with a 200 status to acknowledge receipt."
+    },
+    {
+      "question": "How would you design an AI\u2011driven assessment feature that uses FastAPI and a Llama\u20113 model to generate technical interview questions for different job roles?",
+      "answer": "The FastAPI service exposes an endpoint like /generate\u2011questions that accepts a role identifier. Inside, you construct a prompt describing the desired difficulty, topics, and number of questions, then send it to the Llama\u20113 model via GroqCloud's API. The response is parsed into a structured list of question\u2011answer pairs. To support multiple roles, maintain a mapping of role to skill keywords and adjust the prompt dynamically. Cache recent prompts in Redis to reduce latency. Secure the endpoint with JWT authentication, validate input, and log usage for monitoring. The front\u2011end can request questions per role and display them in a timed interview interface."
+    },
+    {
+      "question": "Explain the role of JWT authentication in a MERN application and how you would implement token refresh to maintain user sessions without compromising security.",
+      "answer": "JWTs carry user claims and are signed with a secret, allowing stateless authentication. Upon login, the server issues an access token (short\u2011lived, e.g., 15\u202fminutes) and a refresh token (long\u2011lived, stored httpOnly cookie). The React client includes the access token in the Authorization header for protected API calls. When the access token expires, the client silently calls a /refresh endpoint, sending the refresh token cookie. The server verifies the refresh token, issues a new access token, and optionally rotates the refresh token. This limits exposure if a token is stolen, as the short\u2011lived access token quickly becomes invalid, while httpOnly cookies protect the refresh token from XSS."
+    },
+    {
+      "question": "What strategies would you use to optimize the performance of a full\u2011stack skill\u2011swap platform that requires sub\u2011100\u202fms latency for real\u2011time updates?",
+      "answer": "First, use SignalR with WebSockets for low\u2011overhead bi\u2011directional communication, and host the hub on a server close to users (e.g., edge locations). Employ server\u2011side caching (Redis) for frequently accessed data like user profiles and skill listings, reducing DB round\u2011trips. Enable compression (gzip/ Brotli) for API responses and use Vite for fast front\u2011end builds. Lazy\u2011load heavy components and images, store media in Cloudinary with CDN delivery. Optimize database queries with proper indexing on MongoDB or SQL Server, and batch updates where possible. Finally, monitor latency with Application Insights and set up auto\u2011scaling to handle traffic spikes."
+    },
+    {
+      "question": "Discuss how you would implement role\u2011based access control (RBAC) in a .NET Core Web API that serves both the Talenex platform and the InterviewAI service.",
+      "answer": "Define roles such as Admin, Mentor, and Student in an enum or database table. Use ASP.NET Core Identity or a custom user store to assign role claims to JWTs during authentication. Decorate controller actions with the [Authorize(Roles=\"Admin, Mentor\")] attribute to restrict access. For granular permissions, implement a policy provider that checks claims against required permissions, e.g., \"CanCreateAssessment\" for InterviewAI endpoints. In the middleware, validate the token, extract role claims, and enforce policies. Ensure role changes invalidate existing tokens by tracking a security stamp or using short\u2011lived tokens with refresh logic."
+    },
+    {
+      "question": "How does using Vite differ from traditional bundlers like Webpack in a React project, and what benefits does it bring for an entry\u2011level developer building a job portal?",
+      "answer": "Vite leverages native ES modules in the browser during development, serving source files directly and only transforming on demand, which results in near\u2011instant cold starts and hot module replacement (HMR) within milliseconds. Webpack, by contrast, bundles the entire app before serving, leading to slower startup times. For an entry\u2011level developer, Vite's simpler configuration (often zero\u2011config) reduces setup friction, and its fast feedback loop accelerates debugging. Production builds still produce optimized bundles using Rollup under the hood. The reduced build complexity lets developers focus on features like the job portal's UI and API integration rather than intricate bundler tuning."
+    },
+    {
+      "question": "What are the key considerations when storing and serving user\u2011uploaded media files in a full\u2011stack application, and how would you integrate Cloudinary for this purpose?",
+      "answer": "Key considerations include scalability, security, bandwidth costs, and format optimization. Store only the media URL in your database; upload the file directly from the client to Cloudinary using a signed upload preset to avoid routing large files through your server. Configure Cloudinary transformations to automatically resize, compress, and convert images to WebP for web delivery. Use access control lists (ACL) or signed URLs for private assets. In the backend, validate file types and sizes before generating the upload signature. Serve the returned Cloudinary URL in the React UI, leveraging its CDN for low\u2011latency delivery worldwide."
+    },
+    {
+      "question": "Provide an example of how you would write a unit test for a Node.js service that retrieves job listings from MongoDB, using Jest and mocking the database layer.",
+      "answer": "First, isolate the service function, e.g., getJobs(filter). In the test file, use jest.mock('../models/Job') to replace the Mongoose model with a mock. Define mockImplementation for Job.find to return a resolved promise with sample data. Then call the service: const result = await getJobs({location:'Remote'}); Expect Job.find to have been called with the correct filter and result to equal the mock data. Example:\n```js\njest.mock('../models/Job');\nconst Job = require('../models/Job');\nconst {getJobs}=require('../services/jobService');\n\ntest('retrieves jobs with filter', async()=>{\n  const mockJobs=[{title:'Dev',location:'Remote'}];\n  Job.find.mockResolvedValue(mockJobs);\n  const res=await getJobs({location:'Remote'});\n  expect(Job.find).toHaveBeenCalledWith({location:'Remote'});\n  expect(res).toEqual(mockJobs);\n});\n```\nThis ensures the service logic works without a real database connection."
+    }
+  ]
+}

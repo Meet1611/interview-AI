@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "job_title": "Full Stack Developer",
+    "seniority_level": "Mid-level",
+    "question_type": "situational",
+    "question_format": "standard",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-05-01T19:24:53.855622"
+  },
+  "questions": [
+    {
+      "question": "Your team is midway through a sprint when the external API you depend on announces a breaking change that will delay the project by a week. How do you handle the situation and keep the project on track?",
+      "answer": "First, I assess the impact by reviewing the changed endpoints, data contracts, and any related documentation. I then communicate the issue promptly to the product owner and stakeholders, outlining the risk, revised timeline, and potential mitigation strategies. I propose short\u2011term workarounds, such as using a versioned API or a mock service, to keep other features progressing. I coordinate with the back\u2011end team to prioritize the necessary code updates, and I adjust the sprint backlog, moving lower\u2011priority tasks forward. Throughout, I maintain transparent status updates and document the change for future reference."
+    },
+    {
+      "question": "After releasing a new feature, you notice a significant performance regression in page load times. What steps do you take to diagnose and resolve the issue?",
+      "answer": "I start by reproducing the slowdown in a controlled environment and gathering metrics using browser dev tools and server profiling. I compare the new feature\u2019s network requests, bundle sizes, and database queries against baseline measurements. If the front\u2011end bundle grew, I look for unnecessary dependencies or large assets, applying code\u2011splitting or lazy loading. On the back\u2011end, I examine query execution plans and add indexes if needed. I also check for inefficient loops or synchronous operations. After pinpointing the bottleneck, I implement the fix, run regression tests, and monitor post\u2011deployment performance to confirm improvement."
+    },
+    {
+      "question": "The front\u2011end team prefers to receive data as a flat JSON structure, while the back\u2011end team argues for a nested format that mirrors the domain model. How would you resolve this conflict?",
+      "answer": "I facilitate a joint meeting to understand each side\u2019s requirements, such as payload size, ease of consumption, and alignment with business logic. I suggest defining a contract that balances readability and efficiency, perhaps using a flat structure for frequently accessed fields and nesting for related entities. We can introduce a transformation layer\u2014like a serializer or DTO\u2014that adapts the back\u2011end model to the front\u2011end\u2019s preferred shape without duplicating logic. I document the agreed format in the API spec, ensure both teams have test suites covering the contract, and schedule regular syncs to address future discrepancies."
+    },
+    {
+      "question": "A security audit reveals a vulnerability in a third\u2011party library used by your application. What is your approach to mitigate the risk while minimizing disruption?",
+      "answer": "I first verify the severity and exploitability of the vulnerability, then check if an updated, patched version of the library is available. If a fix exists, I create a branch, upgrade the dependency, run the full test suite, and perform additional security regression tests. If no patch is available, I evaluate work\u2011arounds such as disabling the vulnerable feature, applying a temporary shim, or isolating the library in a sandbox. I communicate the risk and remediation plan to stakeholders, prioritize the fix in the sprint backlog, and update the dependency lockfile and documentation once resolved."
+    },
+    {
+      "question": "Your application experiences a sudden traffic spike that overwhelms the current infrastructure, causing timeouts. How would you handle scaling the system to accommodate the load?",
+      "answer": "I begin by identifying the bottleneck\u2014whether it\u2019s CPU, memory, database connections, or network bandwidth\u2014using monitoring dashboards. I then enable auto\u2011scaling policies for stateless services, adding more instances behind a load balancer. For the database, I consider read replicas or connection pooling adjustments. I also implement caching layers (e.g., Redis or CDN) to reduce repeated work. If the spike is short\u2011lived, I may use burst capacity in the cloud provider. Throughout, I monitor latency and error rates, and I document the scaling configuration for future incidents."
+    },
+    {
+      "question": "Your organization wants to migrate a monolithic application to a microservices architecture with minimal downtime. What strategy would you employ?",
+      "answer": "I adopt a strangler\u2011fig pattern, extracting functionality into independent services one piece at a time. First, I identify low\u2011coupling, high\u2011value components and define clear API contracts. I deploy these services alongside the monolith, using a router or API gateway to direct traffic based on feature flags. I write integration tests to ensure behavior parity, then gradually shift user requests to the new services while monitoring logs and performance. Once a service is stable, I decommission the corresponding monolith module. This incremental approach limits risk, allows rollback, and keeps the system available throughout the migration."
+    },
+    {
+      "question": "During sprint planning, the product owner provides vague requirements for a new dashboard. How do you proceed to ensure successful delivery?",
+      "answer": "I schedule a clarification session with the product owner and any relevant stakeholders to flesh out the user stories, acceptance criteria, and desired outcomes. I ask probing questions about the data sources, visualizations, user interactions, and performance expectations. I then draft mockups or wireframes to validate assumptions and obtain early feedback. If uncertainties remain, I break the work into smaller spikes or prototypes that can be iterated upon. I document the refined requirements in the backlog, prioritize them appropriately, and communicate any dependencies or risks to the team."
+    },
+    {
+      "question": "You need to integrate a legacy SOAP service with a new React front\u2011end. What steps do you take to bridge the technology gap?",
+      "answer": "I start by creating a thin middleware layer\u2014perhaps a Node.js/Express API\u2014that consumes the SOAP service, translates XML responses into JSON, and exposes RESTful endpoints. I use a library like strong-soap or soap to handle the SOAP calls and map the data to the shape required by the React components. I add error handling, caching, and authentication as needed. On the front\u2011end, I consume the new REST API using fetch or Axios, keeping the UI logic clean. I write integration tests for the middleware and unit tests for the React data fetching to ensure reliability."
+    },
+    {
+      "question": "Your codebase includes both Node.js and Python services, leading to inconsistent coding standards. How would you promote consistency across the stack?",
+      "answer": "I propose establishing a shared style guide that outlines naming conventions, folder structures, logging practices, and error handling for both languages. I introduce linting tools\u2014ESLint for Node and flake8/black for Python\u2014and integrate them into the CI pipeline to enforce standards automatically. I also create documentation with examples and hold a short workshop to align the teams. For cross\u2011language concerns like API contracts, I define OpenAPI specifications that both services adhere to. Regular code reviews that reference the style guide help reinforce consistency over time."
+    },
+    {
+      "question": "During a code review, you notice a junior developer introduced an anti\u2011pattern that could lead to memory leaks. How do you address the issue constructively?",
+      "answer": "I start by acknowledging the effort and the parts that were done well. Then I point out the specific anti\u2011pattern\u2014such as retaining references in closures or not cleaning up event listeners\u2014and explain why it can cause memory leaks. I suggest a concrete alternative, like using weak references, removing listeners in a cleanup function, or employing a library that manages resources. I provide a small code snippet demonstrating the fix and encourage the developer to run memory profiling tools. Finally, I update the team's best\u2011practice documentation to include this pattern, turning the incident into a learning opportunity."
+    }
+  ]
+}

@@ -1391,12 +1391,11 @@ const ProfilePage = () => {
     // This useEffect now just sets the initial state for demo purposes.
     // In a real app, it would fetch from an API.
     useEffect(() => {
-        console.log(userId);
 
         const fetchData = async () => {
             try {
                 const response = await axios.get(`http://localhost:5158/api/UserProfiles/${userId}`);
-                console.log(response);
+
                 setInitialProfileData(JSON.parse(JSON.stringify(response.data))); // Deep copy
                 // setProfileData(response.data)
             } catch (err) {
@@ -1461,7 +1460,7 @@ const ProfilePage = () => {
     };
 
     const handleSetSkills = (newSkills) => {
-        console.log('skill update');
+
         setProfileData(prev => ({ ...prev, skills: newSkills }))
     }
 
@@ -1488,7 +1487,7 @@ const ProfilePage = () => {
             toast.error('Phone number must be 10 digits.', { position: "top-center", autoClose: 1000 });
             return;
         }
-        console.log("Saving data:", profileData);
+
         setInitialProfileData(JSON.parse(JSON.stringify(profileData)));
         setIsEditing(false);
         toast.success('Profile updated successfully!', { position: "top-center", autoClose: 1000 });
@@ -1569,16 +1568,16 @@ const ProfilePage = () => {
 
 
             {/* Header */}
-            <div className="bg-gradient-to-r bg-[#f7fafc] px-6 py-8">
+            <div className="bg-gradient-to-r bg-[#f7fafc] px-4 sm:px-6 py-6 md:py-8">
                 <div className="max-w-4xl mx-auto">
-                    <div className="flex items-start justify-between">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
                         {/* ... (Header content remains mostly the same) ... */}
-                        <div className="flex items-center space-x-6">
+                        <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
                             <div className="relative">
                                 <img
                                     alt="Profile"
                                     src={profileData.picture}
-                                    className="w-24 h-24 rounded-full border-4 border-gray-300 shadow-lg"
+                                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-gray-300 shadow-lg"
                                 />
                                 {profileData.verified && (
                                     <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full p-1">
@@ -1586,9 +1585,9 @@ const ProfilePage = () => {
                                     </div>
                                 )}
                             </div>
-                            <div className="space-y-2 scro">
-                                <div className="flex items-center space-x-3">
-                                    <h1 className="text-3xl font-bold">
+                            <div className="space-y-2 text-center sm:text-left">
+                                <div className="flex items-center justify-center sm:justify-start space-x-3">
+                                    <h1 className="text-2xl sm:text-3xl font-bold">
                                         {truncateText(profileData.fullName || profileData.username, 20)}
                                     </h1>
                                 </div>
@@ -1596,17 +1595,13 @@ const ProfilePage = () => {
                                 {/* {profileData.jobTitle && profileData.company && (
                                     <p className="text-gray-600 text-sm">{profileData.jobTitle} at {profileData.company}</p>
                                 )} */}
-                                <div className="flex items-center space-x-4 text-sm text-gray-600">
+                                <div className="flex items-center justify-center sm:justify-start space-x-4 text-sm text-gray-600">
                                     {profileData.email && (
                                         <div className="flex items-center space-x-1">
                                             {/* <MapPin className="w-4 h-4" /> */}
                                             <span>{truncateText(profileData.email, 20)}</span>
                                         </div>
                                     )}
-                                    {/* <div className="flex items-center space-x-1">
-                                        <Calendar className="w-4 h-4" />
-                                        <span>Joined {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
-                                    </div> */}
                                 </div>
                             </div>
                         </div>
@@ -1623,9 +1618,9 @@ const ProfilePage = () => {
             </div>
 
             {/* Main Section */}
-            <div className="max-w-4xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 md:py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* ... (Left panel: Contact, Social, Specialties, Languages remains mostly the same, just updated to use new socialLinks state structure) ... */}
-                <div className="space-y-6 lg:col-span-1">
+                <div className="space-y-6 md:col-span-1">
                     {/* Contact Info */}
                     <div className="bg-white border border-gray-300 rounded-xl p-6">
                         <h3 className="text-lg font-semibold mb-4">📩 Contact Info</h3>

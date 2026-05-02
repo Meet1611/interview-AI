@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "job_title": "Full Stack Developer",
+    "seniority_level": "Mid-level",
+    "question_type": "situational",
+    "question_format": "mcq",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "generated_at": "2026-05-01T19:24:03.410232"
+  },
+  "questions": [
+    {
+      "question": "You are working on a full-stack project with a tight deadline. Your front-end developer teammate calls you and says they are stuck on a complex UI component. They have tried several approaches but haven't been able to get it working. What do you do?",
+      "options": {
+        "A": "Tell them to keep trying and figure it out on their own.",
+        "B": "Offer to help them troubleshoot the issue and provide guidance on possible solutions.",
+        "C": "Suggest that they look for a pre-built library or component to use instead of trying to build it from scratch.",
+        "D": "Tell them to focus on other tasks and let someone else handle it."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to collaborate with team members and provide guidance when needed. Helping to troubleshoot the issue and providing guidance on possible solutions demonstrates leadership and a willingness to support teammates."
+    },
+    {
+      "question": "Your project manager informs you that a critical stakeholder has requested a significant change to the project's scope. The change will require additional resources and time. What do you do?",
+      "options": {
+        "A": "Agree to make the changes without assessing the impact on the project timeline or resources.",
+        "B": "Request a meeting with the stakeholder to discuss the implications of the change and potential alternatives.",
+        "C": "Tell the project manager to handle the stakeholder and not involve you in the discussion.",
+        "D": "Insist that the change is not possible and refuse to make it."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's crucial to communicate effectively with stakeholders and assess the impact of changes on the project. Requesting a meeting to discuss the implications and potential alternatives demonstrates a proactive approach to problem-solving."
+    },
+    {
+      "question": "You are working on a feature that requires integrating a third-party API. However, the API documentation is incomplete, and you're having trouble getting it to work. What do you do?",
+      "options": {
+        "A": "Guess the API endpoints and hope for the best.",
+        "B": "Reach out to the API support team for clarification and guidance.",
+        "C": "Look for alternative APIs that might be easier to integrate.",
+        "D": "Decide to not use the API and instead build a custom solution."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to seek help when needed, especially when working with external APIs. Reaching out to the API support team demonstrates a willingness to learn and collaborate."
+    },
+    {
+      "question": "Your team is facing a tight deadline, and one of your teammates is not pulling their weight. The team is starting to feel the pressure, and morale is low. What do you do?",
+      "options": {
+        "A": "Confront the underperforming team member and accuse them of not contributing.",
+        "B": "Talk to the team member privately and offer support to help them get back on track.",
+        "C": "Ignore the issue and hope it resolves itself.",
+        "D": "Escalate the issue to the project manager or team lead."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's crucial to address team dynamics and support struggling team members. Talking to the team member privately and offering support demonstrates empathy and a willingness to help."
+    },
+    {
+      "question": "You discover a critical bug in the production environment that was introduced by a recent deployment. What do you do?",
+      "options": {
+        "A": "Try to fix the bug immediately without following any established procedures.",
+        "B": "Follow the established incident response plan and work with the team to resolve the issue.",
+        "C": "Blame another team member for introducing the bug.",
+        "D": "Delay taking action until the issue is formally reported and documented."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to follow established procedures and protocols, especially in high-pressure situations. Following the incident response plan demonstrates a commitment to process and teamwork."
+    },
+    {
+      "question": "Your team is tasked with implementing a new feature that requires significant changes to the existing architecture. However, the requirements are not well-defined, and the team is unsure about the best approach. What do you do?",
+      "options": {
+        "A": "Start implementing the feature immediately and figure out the details as you go.",
+        "B": "Request a meeting with the product owner to clarify the requirements and expectations.",
+        "C": "Suggest that the team work on a proof-of-concept to test assumptions.",
+        "D": "Insist that the team follow a specific approach without considering alternative solutions."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's crucial to ensure that the team has a clear understanding of the requirements and expectations. Requesting a meeting with the product owner demonstrates a proactive approach to problem-solving and a commitment to delivering high-quality solutions."
+    },
+    {
+      "question": "You are working on a project that involves integrating multiple systems and services. However, the integration is proving to be more complex than expected, and the team is struggling to get it working. What do you do?",
+      "options": {
+        "A": "Suggest that the team use a different integration approach or tool.",
+        "B": "Offer to take the lead on the integration and try to solve it on your own.",
+        "C": "Request additional resources or support to help with the integration.",
+        "D": "Suggest that the team delay the integration until a later release."
+      },
+      "correct_option": "C",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to recognize when additional resources or support are needed to overcome complex technical challenges. Requesting help demonstrates a willingness to collaborate and a commitment to delivering high-quality solutions."
+    },
+    {
+      "question": "Your team is facing a conflict about the best approach to implement a feature. Some team members want to use a new technology, while others prefer to stick with an existing solution. What do you do?",
+      "options": {
+        "A": "Impose your own opinion on the team and dictate the approach.",
+        "B": "Suggest that the team discuss and debate the options to come to a consensus.",
+        "C": "Propose a compromise or hybrid approach that combines elements of both options.",
+        "D": "Decide to delay the feature until the conflict is resolved."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to foster a collaborative team environment and encourage open discussion. Suggesting that the team discuss and debate the options demonstrates a willingness to listen and consider alternative perspectives."
+    },
+    {
+      "question": "You are working on a project that requires you to work closely with a designer who has a different work style and communication approach. What do you do?",
+      "options": {
+        "A": "Try to adapt the designer's work style to match your own.",
+        "B": "Communicate openly and honestly with the designer to understand their needs and preferences.",
+        "C": "Insist that the designer follow a specific design process or methodology.",
+        "D": "Limit your interactions with the designer to only discuss specific topics."
+      },
+      "correct_option": "B",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to be adaptable and able to work effectively with team members who have different work styles and communication approaches. Communicating openly and honestly with the designer demonstrates empathy and a willingness to collaborate."
+    },
+    {
+      "question": "You are tasked with reviewing a colleague's code and providing feedback. What do you do?",
+      "options": {
+        "A": "Provide detailed and actionable feedback that is specific to the code.",
+        "B": "Simply approve the code without providing any feedback.",
+        "C": "Criticize the code and suggest that the colleague rewrite it from scratch.",
+        "D": "Focus on minor issues and nitpick the code."
+      },
+      "correct_option": "A",
+      "correct_answer": "As a mid-level full-stack developer, it's essential to provide constructive feedback that helps colleagues improve their skills and deliver high-quality solutions. Providing detailed and actionable feedback demonstrates a commitment to mentorship and teamwork."
+    }
+  ]
+}

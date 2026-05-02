@@ -150,3 +150,4 @@ D:\Self\reactfolio2\interview-AI\server\obj\Debug\net9.0\refint\server.dll
 D:\Self\reactfolio2\interview-AI\server\obj\Debug\net9.0\server.pdb
 D:\Self\reactfolio2\interview-AI\server\obj\Debug\net9.0\server.genruntimeconfig.cache
 D:\Self\reactfolio2\interview-AI\server\obj\Debug\net9.0\ref\server.dll
+D:\Self\reactfolio2\interview-AI\server\obj\Debug\net9.0\server.sourcelink.json

@@ -19,21 +19,25 @@ const HomePage = () => {
     return (
         <>
             {showGoogleOneTap && <GoogleOneTapLogin />}
-            <div className='max-w-7xl mx-auto'>
-                <div className='flex gap-8 justify-center mt-5 max-w-[960px] mx-auto'>
-                    <div className='flex flex-col ml-4 w-[496px] gap-8 mt-10'>
-                        <div className='flex flex-col gap-6'>
-                            <h1 className='font-inter text-black text-5xl font-black'>Your AI Assistant for Interview Questions</h1>
-                            <p className='font-inter text-[#0D141C] text-base font-normal'>InterviewAI generates tailored technical and behavioral interview questions using AI. Select the job role, experience level, and question type to get started instantly. Export, save, and manage your question sets with ease and efficiency.</p>
+            <div className='max-w-7xl mx-auto px-4 sm:px-6'>
+                <div className='flex flex-col md:flex-row gap-8 justify-center mt-5 max-w-[960px] mx-auto items-center'>
+                    <div className='flex flex-col w-full md:w-[496px] gap-6 sm:gap-8 mt-6 md:mt-10'>
+                        <div className='flex flex-col gap-4 sm:gap-6'>
+                            <h1 className='font-inter text-black text-3xl sm:text-4xl lg:text-5xl font-black text-center md:text-left leading-tight'>
+                                Your AI Assistant for Interview Questions
+                            </h1>
+                            <p className='font-inter text-[#0D141C] text-sm sm:text-base font-normal text-center md:text-left'>
+                                InterviewAI generates tailored technical and behavioral interview questions using AI. Select the job role, experience level, and question type to get started instantly. Export, save, and manage your question sets with ease and efficiency.
+                            </p>
                         </div>
-                        <div className='flex gap-3'>
-                            <button className='bg-[#1A80E5] text-white px-5 py-3 rounded-xl font-bold text-base' onClick={() => navigate('/overview')} >Try Now</button>
-                            <button className='bg-[#E8EDF2] text-black px-5 py-3 rounded-xl font-bold text-base'>Watch Demo</button>
+                        <div className='flex flex-row gap-3 justify-center md:justify-start'>
+                            <button className='bg-[#1A80E5] text-white px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-transform hover:scale-105 shadow-md active:scale-95' onClick={() => navigate('/overview')} >Try Now</button>
+                            <button className='bg-[#E8EDF2] text-black px-5 py-3 rounded-xl font-bold text-sm sm:text-base transition-transform hover:scale-105 shadow-sm active:scale-95'>Watch Demo</button>
                         </div>
                     </div>
-                    <div className='mt-10'>
+                    <div className='mt-6 md:mt-10 w-full max-w-[420px]'>
                         {/* <img src={InterviewBroImage} alt="" className='w-[420px] h-[380px]' /> */}
-                        <video src={InterviewBro} autoPlay muted loop className='w-[420px] h-[380px] border-transparent'></video>
+                        <video src={InterviewBro} autoPlay muted loop className='w-full h-auto border-transparent rounded-lg shadow-lg'></video>
                     </div>
                 </div>
                 <div className='flex flex-col mt-9 max-w-[1000px] mx-auto'>

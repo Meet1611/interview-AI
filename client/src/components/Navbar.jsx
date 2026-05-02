@@ -24,10 +24,6 @@ const Navbar = ({ userData }) => {
             :
             <Avatar userData={userData} />
           }
-          
-          <button className='bg-[#E8EDF2] px-4 py-3 text-black font-inter font-bold text-xl rounded-xl'>
-            <IoSunnyOutline />
-          </button>
         </div>
       </nav>
     </div>

@@ -490,8 +490,6 @@ const AuthForm = ({ userData, setUserData }) => {
             [name]: value
         }));
 
-        console.log(formData);
-
         // Clear error when user starts typing
         if (errors[name]) {
             setErrors(prev => ({
@@ -504,10 +502,10 @@ const AuthForm = ({ userData, setUserData }) => {
     const handleSubmit = async () => {
         if (validateForm()) {
             if (isLoginMode) {
-                console.log('Login attempt:', { email: formData.Email, password: formData.Password });
+
                 try {
                     const res = await axios.post("http://localhost:5158/api/auth/login", formData);
-                    console.log("Login success:", res.data);
+
 
                     toast.success("Login successful!", {
                         autoClose: 900,
@@ -527,7 +525,7 @@ const AuthForm = ({ userData, setUserData }) => {
                     navigate('/');
                 }
                 catch (err) {
-                    console.log("Login error:", err);
+
                     const errorMsg = err.response?.data?.message || "Login failed. Please try again.";
                     toast.error(errorMsg, {
                         autoClose: 900,
@@ -538,10 +536,10 @@ const AuthForm = ({ userData, setUserData }) => {
                 }
 
             } else {
-                console.log('Sign up attempt:', formData);
+
                 try {
                     const res = await axios.post("http://localhost:5158/api/auth/register", formData);
-                    console.log("Sign up success:", res.data);
+
 
                     toast.success("Sign up successful!", {
                         autoClose: 900,
@@ -551,7 +549,7 @@ const AuthForm = ({ userData, setUserData }) => {
                     });
                 }
                 catch (err) {
-                    console.log("Sign up error:", err);
+
                     const errorMsg = err.response?.data?.message || "Sign up failed. Please try again.";
                     toast.error(errorMsg, {
                         autoClose: 900,
@@ -573,7 +571,7 @@ const AuthForm = ({ userData, setUserData }) => {
 
     const handleGoogleLogin = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
-            console.log("Google token:", tokenResponse.access_token);
+
 
             try {
                 // Step 1: Fetch user info from Google
@@ -584,7 +582,7 @@ const AuthForm = ({ userData, setUserData }) => {
                 });
 
                 const userInfo = res.data;
-                console.log("User Info:", userInfo);
+
 
                 // Step 2: Extract required fields for backend
                 const payload = {
@@ -596,7 +594,7 @@ const AuthForm = ({ userData, setUserData }) => {
 
                 // Step 3: Send POST request to your backend
                 const backendRes = await axios.post("http://localhost:5158/api/auth/googleLogin", payload);
-                console.log("Backend response:", backendRes.data);
+
 
                 if (backendRes.data.message === "Email already exists") {
                     login(backendRes.data.userData, backendRes.data.token1);
@@ -684,8 +682,8 @@ const AuthForm = ({ userData, setUserData }) => {
     );
 
     return (
-        <div className="flex items-center justify-center p-4" style={{ backgroundColor: '#f9f9f9' }}>
-            <div className="backdrop-blur-xl bg-white/90 border border-gray-200 rounded-2xl p-10 w-full max-w-md shadow-2xl relative overflow-hidden hover:bg-white transition-all duration-300 hover:shadow-3xl hover:scale-105">
+        <div className="flex items-center justify-center p-4 min-h-[calc(100vh-80px)]" style={{ backgroundColor: '#f9f9f9' }}>
+            <div className="backdrop-blur-xl bg-white/90 border border-gray-200 rounded-2xl p-6 sm:p-10 w-full max-w-md shadow-2xl relative overflow-hidden transition-all duration-300 hover:shadow-3xl">
 
                 {/* Top border gradient */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-400"></div>

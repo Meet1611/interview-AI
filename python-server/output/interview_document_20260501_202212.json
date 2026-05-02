@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "job_title": "Frontend Developer",
+    "seniority_level": "Mid-level",
+    "document_type": "Assignment",
+    "question_type": "technical",
+    "question_level": "medium",
+    "num_questions": 10,
+    "answer_length": "medium",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-05-01T20:22:12.314493"
+  },
+  "questions": [
+    {
+      "question": "How would you implement data fetching and caching in a React\u202f19 application using TanStack Query, and what configuration options help balance freshness and performance?",
+      "answer": "In a React\u202f19 app I would install @tanstack/react-query and create a QueryClient at the root, wrapping the app with QueryClientProvider. For each data need I\u2019d use the useQuery hook, passing a unique query key and an async fetch function. To balance freshness and performance I\u2019d configure staleTime (e.g., 5\u202fminutes) so data stays fresh without refetching on every mount, and set cacheTime to keep unused data for a reasonable period. I\u2019d enable refetchOnWindowFocus only in development, use retry logic for transient errors, and leverage prefetchQuery for routes the user is likely to visit next. The devtools extension helps visualize cache state and debug stale\u2011data issues."
+    },
+    {
+      "question": "Describe the steps to set up real\u2011time skill\u2011swap notifications in a React frontend using SignalR, including connection management and UI updates.",
+      "answer": "First I\u2019d add the @microsoft/signalr package and create a HubConnectionBuilder pointing to the ASP.NET Core SignalR hub URL. In a custom hook (useSignalR) I\u2019d start the connection inside a useEffect, handling automatic reconnects with withAutomaticReconnect(). I\u2019d subscribe to relevant hub events (e.g., \"newSwap\", \"messageReceived\") using connection.on() and update a React context or local state when events arrive. Cleanup removes listeners and stops the connection on unmount. UI components consume the context to display toast notifications or badge counts, and I\u2019d debounce rapid updates to avoid UI flicker. Error handling shows a fallback indicator if the connection drops."
+    },
+    {
+      "question": "What are the main benefits and trade\u2011offs of using Tailwind CSS versus a CSS\u2011in\u2011JS solution for a medium\u2011sized React project?",
+      "answer": "Tailwind gives a utility\u2011first approach that keeps most styling in markup, resulting in a small, purgeable CSS bundle and fast iteration without context switches. It encourages design consistency through a shared config and eliminates runtime style generation, which improves performance. However, the markup can become noisy, and complex component\u2011specific styles may be harder to express. CSS\u2011in\u2011JS (e.g., styled\u2011components) scopes styles to components, supports dynamic theming via props, and keeps JavaScript logic close to styling, but it adds runtime overhead, larger bundle size, and may cause style recalculation on each render. Choosing Tailwind for a project that values rapid UI prototyping and a lean bundle, while reserving CSS\u2011in\u2011JS for highly dynamic, component\u2011specific styles, often yields the best balance."
+    },
+    {
+      "question": "How would you integrate Razorpay\u2019s payment flow into a React component while ensuring security and handling edge cases such as payment failures or network issues?",
+      "answer": "I would create a backend endpoint that generates an order using Razorpay\u2019s server\u2011side SDK and returns the order_id and amount. The React component fetches this data, then loads Razorpay\u2019s checkout script (via a useEffect that appends the script tag). On button click I instantiate a new Razorpay(options) where options include key_id (from env), order_id, amount, and callbacks: handler for successful payment (verifies signature by calling a backend verification endpoint), onError for payment failures, and modal.dismiss for user\u2011closed dialogs. I also wrap the checkout call in a try/catch to handle network errors, display appropriate UI feedback, and disable the button while the request is pending. All secrets stay on the server, never exposed in the client."
+    },
+    {
+      "question": "Explain how you would structure a React application following Clean Architecture principles as demonstrated in the candidate\u2019s projects, keeping business logic separate from UI components.",
+      "answer": "I would organize the code into four concentric layers: Entities (domain models), Use Cases (application logic), Interface Adapters (services, repositories, API clients), and Frameworks/Drivers (React UI). The React components live in the outermost layer and depend only on interfaces exposed by the Use Cases. For example, a \"fetchJobs\" use case would call an injected JobRepository (implemented in the adapters layer) which uses Axios to talk to the .NET Core API. The component calls the use case via a custom hook, receives plain DTOs, and renders them. This separation prevents UI code from containing business rules, makes testing easier, and allows swapping the backend (e.g., to FastAPI) without touching the UI."
+    },
+    {
+      "question": "What performance considerations arise when using Framer Motion and GSAP animations together, and how can you mitigate potential jank in a React application?",
+      "answer": "Both libraries animate properties at the JavaScript level, so running them simultaneously can increase main\u2011thread work and cause layout thrashing if they animate non\u2011composite properties. To mitigate jank, limit animations to transform and opacity, which are GPU\u2011accelerated. Use the \"will-change\" CSS hint sparingly and clean it up after the animation ends. Prefer Framer Motion for declarative UI state transitions and reserve GSAP for complex timeline\u2011based sequences, ensuring they don\u2019t target the same elements at the same time. Batch state updates with requestAnimationFrame, and profile with Chrome\u2019s Performance tab to identify long frames. Lazy\u2011load heavy animation code with dynamic imports so it only loads when needed."
+    },
+    {
+      "question": "Outline a strategy for implementing role\u2011based access control (RBAC) in a MERN\u2011stack job portal, focusing on how the React frontend should enforce and reflect permissions.",
+      "answer": "On login the backend includes a \"roles\" array in the JWT payload (e.g., \"admin\", \"recruiter\", \"candidate\"). The React app stores the token in an httpOnly cookie and decodes it client\u2011side (or fetches user profile) to obtain the role list. A central AuthContext provides the current user and a hasRole(role) helper. Protected routes use a wrapper component that checks hasRole before rendering, redirecting unauthorized users. UI elements (buttons, menu items) conditionally render based on role checks. All sensitive actions still require server\u2011side verification, but the frontend mirrors permissions to improve UX and prevent accidental exposure of restricted features."
+    },
+    {
+      "question": "How would you write unit tests for a React component that interacts with a SignalR WebSocket connection, ensuring the component reacts correctly to incoming messages?",
+      "answer": "I would mock the SignalR HubConnection using jest. Create a mock class that implements on(), off(), start(), stop() and expose a method emit(event, payload) to simulate server messages. In the test, render the component with the mocked connection injected via context or a prop. After rendering, call mockConnection.emit('newSwap', mockData) and assert that the component updates its state or displays the expected UI (e.g., a notification badge). Verify that the component registers listeners on mount and removes them on unmount by checking calls to on() and off(). Use act() to wrap asynchronous updates and ensure React\u2019s state queue flushes."
+    },
+    {
+      "question": "Explain the approach to handling JWT authentication in a React application that communicates with both .NET Core and FastAPI backends, covering token storage, renewal, and request interception.",
+      "answer": "I would store the access token in memory (React state or context) and keep a refresh token in an httpOnly secure cookie set by the backend. Each API request passes the access token in the Authorization header via an Axios interceptor that reads the token from context. If a 401 response occurs, the interceptor calls a token\u2011refresh endpoint (common to both backends) which reads the refresh cookie, issues a new access token, and updates the context. The original request is then retried. This pattern works for both .NET Core and FastAPI because the token format is standard, and using httpOnly cookies protects the refresh token from XSS while keeping the access token short\u2011lived for better security."
+    },
+    {
+      "question": "What techniques would you use to optimize bundle size and initial load time for a Vite\u2011based React project that includes multiple UI libraries such as MUI, Tailwind CSS, and Framer Motion?",
+      "answer": "First, enable Vite\u2019s built\u2011in tree\u2011shaking and configure \"optimizeDeps\" to pre\u2011bundle only used modules. Use Tailwind\u2019s purge (content array) to remove unused utilities, and set \"mode\": \"production\" to minify CSS. For MUI, import components directly (e.g., import Button from '@mui/material/Button') instead of the whole library, and enable \"babel-plugin-import\" if needed. Split heavy libraries like Framer Motion into separate chunks via manualChunks in vite.config.js, and lazy\u2011load routes with React.lazy and Suspense. Generate a manifest and serve gzipped or brotli assets via the CDN. Finally, use Vite\u2019s \"visualizer\" plugin to audit bundle composition and eliminate redundant imports."
+    },
+    {
+      "question": "How would you design a secure payment ecosystem using Razorpay in a full\u2011stack skill\u2011swap platform, ensuring data integrity and compliance with PCI\u2011DSS standards?",
+      "answer": "The design keeps all sensitive operations on the server. The frontend only receives a Razorpay order_id generated by a backend endpoint that uses the Razorpay secret key to create an order with amount, currency, and receipt. The client loads Razorpay\u2019s checkout script, passing the public key and order_id. Upon successful payment, Razorpay returns a payment_id and signature; the client sends these to a verification endpoint that recomputes the HMAC using the secret key and compares it to the signature, confirming integrity. The server then marks the transaction as completed and triggers any post\u2011payment logic (e.g., skill\u2011swap confirmation). No card details ever touch the client, satisfying PCI\u2011DSS requirements."
+    }
+  ]
+}
